@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cubo 3D Interactivo — e-ibz.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ======================== INICIO CSS COMPONENTE CUBO 3D ======================== */
+    .eibz-cube-card {
+      --ink: #141A26;
+      --navy: #17253D;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --yellow: #FACC15;
+      --yellow-hover: #EAB308;
+      --cube-step: 60px;
+      --cubie-size: 56px;
+      --cubie-half: 28px;
+      --turn-ms: 420ms;
+
+      container-type: inline-size;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(20, 26, 38, 0.08);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--ink);
+    }
+
+    .eibz-accent-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      block-size: 4px;
+    }
+    .eibz-accent-bar span:nth-child(1) { background: #F43F5E; }
+    .eibz-accent-bar span:nth-child(2) { background: #2563EB; }
+    .eibz-accent-bar span:nth-child(3) { background: #16A34A; }
+    .eibz-accent-bar span:nth-child(4) { background: #F97316; }
+    .eibz-accent-bar span:nth-child(5) { background: #FACC15; }
+
+    .eibz-cube-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    @container (max-width: 440px) {
+      .eibz-cube-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .eibz-cube-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .eibz-cube-meta small {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .eibz-cube-dot {
+      inline-size: 10px;
+      block-size: 10px;
+      border-radius: 3px;
+      background: var(--yellow);
+      flex-shrink: 0;
+    }
+
+    .eibz-cube-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .eibz-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-block-size: 36px;
+      padding: 0.4rem 0.85rem;
+      border-radius: 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .eibz-btn:hover { border-color: var(--ink); }
+    .eibz-btn:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
+
+    .eibz-btn-primary {
+      background: var(--yellow);
+      border-color: transparent;
+    }
+    .eibz-btn-primary:hover { background: var(--yellow-hover); border-color: transparent; }
+
+    .eibz-cube-body {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.75rem;
+      background: radial-gradient(circle at 30% 45%, rgba(250, 204, 21, 0.1), transparent 60%), #F8F9FB;
+    }
+
+    @container (max-width: 600px) {
+      .eibz-cube-body {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .eibz-brand-col { align-items: center; }
+    }
+
+    .eibz-stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .eibz-stage {
+      inline-size: 100%;
+      block-size: 270px;
+      display: grid;
+      place-items: center;
+      perspective: 960px;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+    .eibz-stage:active { cursor: grabbing; }
+
+    .eibz-float {
+      transform-style: preserve-3d;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .eibz-float {
+        animation: eibz-float 4.2s ease-in-out infinite;
+      }
+    }
+
+    @keyframes eibz-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .eibz-rig {
+      position: relative;
+      inline-size: calc(var(--cube-step) * 3);
+      block-size: calc(var(--cube-step) * 3);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .eibz-rig.is-idle {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .eibz-pivot {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      /* Fallback + física spring con linear() */
+      transition: transform var(--turn-ms) cubic-bezier(0.34, 1.38, 0.64, 1);
+      transition-timing-function: linear(
+        0, 0.015 1.2%, 0.06 2.5%, 0.25 6%, 0.72 14%, 0.98 22%,
+        1.07 28%, 1.08 33%, 1.04 43%, 1.006 58%, 0.997 74%, 1
+      );
+    }
+
+    .eibz-cubie {
+      position: absolute;
+      inset-inline-start: 50%;
+      inset-block-start: 50%;
+      inline-size: var(--cubie-size);
+      block-size: var(--cubie-size);
+      margin-inline-start: calc(var(--cubie-half) * -1);
+      margin-block-start: calc(var(--cubie-half) * -1);
+      transform-style: preserve-3d;
+    }
+
+    .eibz-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 9px;
+      background: var(--navy);
+      border: 1.5px solid #0E1726;
+      display: grid;
+      place-items: center;
+      backface-visibility: hidden;
+    }
+
+    .eibz-sticker {
+      inline-size: 84%;
+      block-size: 84%;
+      border-radius: 6px;
+      position: relative;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.52),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.24),
+        0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    .eibz-sticker::after {
+      content: "";
+      position: absolute;
+      inset: 2px 3px auto 3px;
+      block-size: 40%;
+      border-radius: 4px 4px 12px 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0));
+    }
+
+    .eibz-f-front  { transform: translateZ(var(--cubie-half)); }
+    .eibz-f-back   { transform: rotateY(180deg) translateZ(var(--cubie-half)); }
+    .eibz-f-right  { transform: rotateY(90deg) translateZ(var(--cubie-half)); }
+    .eibz-f-left   { transform: rotateY(-90deg) translateZ(var(--cubie-half)); }
+    .eibz-f-top    { transform: rotateX(90deg) translateZ(var(--cubie-half)); }
+    .eibz-f-bottom { transform: rotateX(-90deg) translateZ(var(--cubie-half)); }
+
+    .eibz-aura {
+      inline-size: 196px;
+      block-size: 28px;
+      border-radius: 999px;
+      margin-block-start: -0.75rem;
+      filter: blur(20px);
+      opacity: 0.46;
+      transition: background-color 0.4s ease;
+    }
+
+    .eibz-brand-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .eibz-wordmark {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: clamp(2.1rem, 4vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #1E3A5F;
+      margin: 0;
+    }
+
+    .eibz-tagline {
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .eibz-pillars {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .eibz-step-box {
+      margin-block-start: 0.5rem;
+      padding: 0.9rem 1rem;
+      border-radius: 0.85rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+    }
+
+    .eibz-step-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin: 0 0 0.2rem;
+    }
+
+    .eibz-step-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    .eibz-cube-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      border-block-start: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .eibz-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .eibz-dot-pill {
+      block-size: 6px;
+      border-radius: 999px;
+      transition: width 260ms ease, background-color 260ms ease;
+    }
+
+    .eibz-sr-only {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .eibz-pivot, .eibz-rig.is-idle { transition: none !important; }
+    }
+    /* ======================== FIN CSS COMPONENTE CUBO 3D ======================== */
+
+    body {
+      margin: 0;
+      min-block-size: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+      background-color: #F8F9FB;
+      background-image:
+        linear-gradient(to right, rgba(20, 26, 38, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 26, 38, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .demo-shell { inline-size: min(100%, 50rem); }
+  </style>
+</head>
+<body>
+  <main class="demo-shell">
+    <!-- ======================== INICIO HTML COMPONENTE CUBO 3D ======================== -->
+    <section class="eibz-cube-card" aria-label="Cubo interactivo 3D de La Lógica e-IBZ">
+      <div class="eibz-accent-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+      <div class="eibz-cube-header">
+        <div class="eibz-cube-meta">
+          <span id="eibz-dot" class="eibz-cube-dot" aria-hidden="true"></span>
+          <span id="eibz-code">RESUELTO · e-IBZ</span>
+          <small>· www.e-ibz.com · Eivissa</small>
+        </div>
+        <div class="eibz-cube-controls">
+          <button id="eibz-pause" type="button" class="eibz-btn" aria-label="Pausar rotación automática del cubo">Pausar</button>
+          <button id="eibz-turn" type="button" class="eibz-btn eibz-btn-primary">Girar cubo</button>
+        </div>
+      </div>
+
+      <div class="eibz-cube-body">
+        <div class="eibz-stage-wrap">
+          <div id="eibz-stage" class="eibz-stage" title="Arrastra para girar en 3D o haz clic para el siguiente movimiento">
+            <div class="eibz-float">
+              <div id="eibz-rig" class="eibz-rig is-idle"></div>
+            </div>
+          </div>
+          <div id="eibz-aura" class="eibz-aura" style="background:#FACC15" aria-hidden="true"></div>
+        </div>
+
+        <div class="eibz-brand-col">
+          <!-- Logo SVG real e-ibz: letras Índigo Eléctrico + flecha Cian Eléctrico -->
+          <svg style="height: 68px; width: auto;" viewBox="-4 0 272 118" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="e-ibz">
+            <defs>
+              <linearGradient id="eibz-indigo" x1="0" y1="26" x2="265" y2="115" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4338CA"/>
+                <stop offset="50%" stop-color="#4F46E5"/>
+                <stop offset="100%" stop-color="#6366F1"/>
+              </linearGradient>
+              <linearGradient id="eibz-arrow-grad" x1="55" y1="98" x2="102" y2="72" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#06B6D4"/>
+                <stop offset="100%" stop-color="#22D3EE"/>
+              </linearGradient>
+            </defs>
+            <circle cx="112" cy="22" r="10" fill="#FFC82C"/>
+            <g stroke="#FFC82C" stroke-width="3.2" stroke-linecap="round">
+              <line x1="112" y1="4" x2="112" y2="8"/><line x1="112" y1="36" x2="112" y2="40"/>
+              <line x1="94" y1="22" x2="98" y2="22"/><line x1="126" y1="22" x2="130" y2="22"/>
+              <line x1="99" y1="9" x2="102" y2="12"/><line x1="122" y1="32" x2="125" y2="35"/>
+              <line x1="125" y1="9" x2="122" y2="12"/><line x1="102" y1="32" x2="99" y2="35"/>
+            </g>
+            <path id="eibz-letter-e" d="M62 84 C62 62, 46 48, 28 48 C10 48, -2 62, -2 82 C-2 103, 11 116, 31 116 C45 116, 54 110, 62 100 L55 92 C48 99, 41 102, 31 102 C20 102, 14 95, 13 86 L62 86 Z M14 75 C16 66, 21 61, 29 61 C38 61, 44 66, 45 75 Z" fill="url(#eibz-indigo)"/>
+            <path id="eibz-arrow" d="M54.5 92.3 L82 74 L82 64 L102 80 L82 96 L82 86 L61.5 100.3 Z" fill="url(#eibz-arrow-grad)"/>
+            <path d="M104 50 L121 50 L121 65 L104 78 Z" fill="url(#eibz-indigo)"/>
+            <path d="M104 86 L121 73 L121 115 L104 115 Z" fill="url(#eibz-indigo)"/>
+            <path d="M134 26 L151 26 L151 58 C156 51, 164 48, 173 48 C191 48, 203 62, 203 82 C203 102, 191 116, 173 116 C163 116, 155 112, 150 105 L150 115 L134 115 Z M168 102 C179 102, 186 94, 186 82 C186 70, 179 62, 168 62 C157 62, 150 70, 150 82 C150 94, 157 102, 168 102 Z" fill="url(#eibz-indigo)"/>
+            <path d="M213 50 L264 50 L264 62 L232 101 L265 101 L265 115 L211 115 L211 103 L243 64 L213 64 Z" fill="url(#eibz-indigo)"/>
+          </svg>
+          <p class="eibz-tagline">Identidad digital</p>
+          <p class="eibz-pillars">Textos · Redes sociales · Oratoria · IA</p>
+          <div class="eibz-step-box">
+            <p id="eibz-title" class="eibz-step-title">Identidad Digital Resuelta</p>
+            <p id="eibz-desc" class="eibz-step-desc">Web, redes, oratoria e IA alineadas en un único sistema coherente.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="eibz-cube-footer">
+        <span id="eibz-caption">06 · Arrastra el cubo para rotarlo en 3D o pulsa «Girar cubo»</span>
+        <div id="eibz-dots" class="eibz-dots" aria-hidden="true"></div>
+      </div>
+
+      <div id="eibz-live" class="eibz-sr-only" aria-live="polite"></div>
+    </section>
+    <!-- ======================== FIN HTML COMPONENTE CUBO 3D ======================== -->
+  </main>
+
+  <script>
+    /* ======================== INICIO JS COMPONENTE CUBO 3D ======================== */
+    (() => {
+      const COLORS = {
+        front:  'linear-gradient(145deg, #3B82F6, #1D4ED8)',
+        top:    'linear-gradient(145deg, #FDE047, #EAB308)',
+        right:  'linear-gradient(145deg, #22C55E, #15803D)',
+        left:   'linear-gradient(145deg, #F43F5E, #DC2626)',
+        back:   'linear-gradient(145deg, #FB923C, #EA580C)',
+        bottom: 'linear-gradient(145deg, #FFFFFF, #CBD5E1)'
+      };
+
+      const STEPS = [
+        { num: '01', code: 'GIRO F · ORATORIA', color: '#F43F5E', title: 'Oratoria e Impacto', desc: 'Claridad escénica, discurso memorable y seguridad frente a cámara.', moves: [{ axis: 'z', layer: 1, dir: 1 }] },
+        { num: '02', code: 'GIRO U · TEXTOS', color: '#3B82F6', title: 'Textos y Redacción Web', desc: 'Copy directo que activa confianza en los primeros 50 milisegundos.', moves: [{ axis: 'y', layer: -1, dir: 1 }] },
+        { num: '03', code: 'GIRO R · REDES', color: '#22C55E', title: 'Redes Sociales', desc: 'Presencia constante, tono propio y mensajes diseñados para conectar.', moves: [{ axis: 'x', layer: 1, dir: 1 }] },
+        { num: '04', code: 'GIRO L · IA APLICADA', color: '#FB923C', title: 'Consultoría en IA', desc: 'Procesos ágiles e inteligencia artificial al servicio de tu marca.', moves: [{ axis: 'x', layer: -1, dir: -1 }] },
+        { num: '05', code: "R' L · PRECISIÓN", color: '#FB923C', title: 'Algoritmo de precisión', desc: 'Afinando tono, diseño y oratoria para encajar cada pieza.', moves: [{ axis: 'x', layer: -1, dir: 1 }, { axis: 'x', layer: 1, dir: -1 }] },
+        { num: '06', code: 'RESUELTO · e-IBZ', color: '#FACC15', title: 'Identidad Digital Resuelta', desc: 'Web, redes, oratoria e IA alineadas en un único sistema coherente.', moves: [{ axis: 'y', layer: -1, dir: -1 }, { axis: 'z', layer: 1, dir: -1 }] }
+      ];
+
+      const STEP_PX = 60;
+      const TURN_MS = 420;
+      const AUTO_MS = 2200;
+
+      const rig = document.getElementById('eibz-rig');
+      const stage = document.getElementById('eibz-stage');
+      const aura = document.getElementById('eibz-aura');
+      const dotEl = document.getElementById('eibz-dot');
+      const codeEl = document.getElementById('eibz-code');
+      const titleEl = document.getElementById('eibz-title');
+      const descEl = document.getElementById('eibz-desc');
+      const captionEl = document.getElementById('eibz-caption');
+      const dotsEl = document.getElementById('eibz-dots');
+      const btnPause = document.getElementById('eibz-pause');
+      const btnTurn = document.getElementById('eibz-turn');
+      const liveEl = document.getElementById('eibz-live');
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let rotX = -26, rotY = -38, stepIdx = 5, busy = false, dragging = false, moved = false;
+      let startX = 0, startY = 0, timer = null;
+      let paused = reducedMotion.matches;
+      const cubies = [];
+
+      const identity = () => [[1,0,0],[0,1,0],[0,0,1]];
+      const rotMatrix = (axis, s) =>
+        axis === 'x' ? [[1,0,0],[0,0,-s],[0,s,0]] :
+        axis === 'y' ? [[0,0,s],[0,1,0],[-s,0,0]] :
+                       [[0,-s,0],[s,0,0],[0,0,1]];
+      const mulMat = (A, B) => [0,1,2].map(r => [0,1,2].map(c => A[r][0]*B[0][c] + A[r][1]*B[1][c] + A[r][2]*B[2][c]));
+      const mulVec = (R, v) => [0,1,2].map(r => R[r][0]*v[0] + R[r][1]*v[1] + R[r][2]*v[2]);
+
+      function place(c) {
+        const [x, y, z] = c.pos;
+        const m = c.mat;
+        c.el.style.transform = `translate3d(${x * STEP_PX}px, ${y * STEP_PX}px, ${z * STEP_PX}px) matrix3d(${m[0][0]},${m[1][0]},${m[2][0]},0,${m[0][1]},${m[1][1]},${m[2][1]},0,${m[0][2]},${m[1][2]},${m[2][2]},0,0,0,0,1)`;
+      }
+
+      function build() {
+        rig.innerHTML = '';
+        cubies.length = 0;
+        for (let x = -1; x <= 1; x++) {
+          for (let y = -1; y <= 1; y++) {
+            for (let z = -1; z <= 1; z++) {
+              const el = document.createElement('div');
+              el.className = 'eibz-cubie';
+              [
+                ['eibz-f-front',  z ===  1 ? COLORS.front  : null],
+                ['eibz-f-back',   z === -1 ? COLORS.back   : null],
+                ['eibz-f-right',  x ===  1 ? COLORS.right  : null],
+                ['eibz-f-left',   x === -1 ? COLORS.left   : null],
+                ['eibz-f-top',    y === -1 ? COLORS.top    : null],
+                ['eibz-f-bottom', y ===  1 ? COLORS.bottom : null]
+              ].forEach(([cls, bg]) => {
+                const f = document.createElement('div');
+                f.className = `eibz-face ${cls}`;
+                if (bg) {
+                  const s = document.createElement('div');
+                  s.className = 'eibz-sticker';
+                  s.style.background = bg;
+                  f.appendChild(s);
+                }
+                el.appendChild(f);
+              });
+              const c = { el, pos: [x, y, z], mat: identity() };
+              place(c);
+              rig.appendChild(el);
+              cubies.push(c);
+            }
+          }
+        }
+        rig.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      }
+
+      function runMove({ axis, layer, dir }) {
+        return new Promise((resolve) => {
+          const idx = axis === 'x' ? 0 : axis === 'y' ? 1 : 2;
+          const slice = cubies.filter(c => c.pos[idx] === layer);
+          const pivot = document.createElement('div');
+          pivot.className = 'eibz-pivot';
+          rig.appendChild(pivot);
+          slice.forEach(c => pivot.appendChild(c.el));
+          const fn = axis === 'x' ? 'rotateX' : axis === 'y' ? 'rotateY' : 'rotateZ';
+          const dur = reducedMotion.matches ? 20 : TURN_MS + 55;
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            pivot.style.transform = `${fn}(${dir * 90}deg)`;
+          }));
+          setTimeout(() => {
+            const R = rotMatrix(axis, dir);
+            slice.forEach(c => {
+              c.pos = mulVec(R, c.pos);
+              c.mat = mulMat(R, c.mat);
+              place(c);
+              rig.appendChild(c.el);
+            });
+            pivot.remove();
+            resolve();
+          }, dur);
+        });
+      }
+
+      function renderUI() {
+        const s = STEPS[stepIdx];
+        dotEl.style.background = s.color;
+        aura.style.background = s.color;
+        codeEl.textContent = s.code;
+        titleEl.textContent = s.title;
+        descEl.textContent = s.desc;
+        captionEl.textContent = `${s.num} · ${s.title} — Arrastra el cubo para rotarlo en 3D`;
+        liveEl.textContent = `Paso ${s.num}: ${s.title}`;
+        dotsEl.innerHTML = '';
+        STEPS.forEach((st, i) => {
+          const d = document.createElement('span');
+          d.className = 'eibz-dot-pill';
+          d.style.width = i === stepIdx ? '24px' : '8px';
+          d.style.background = i === stepIdx ? st.color : '#CBD5E1';
+          dotsEl.appendChild(d);
+        });
+      }
+
+      async function nextStep() {
+        if (busy) return;
+        busy = true;
+        stepIdx = (stepIdx + 1) % STEPS.length;
+        renderUI();
+        if (!dragging) {
+          rotY += 20;
+          rig.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        }
+        for (const m of STEPS[stepIdx].moves) await runMove(m);
+        busy = false;
+      }
+
+      function syncAuto() {
+        clearInterval(timer);
+        if (!paused && !reducedMotion.matches) {
+          timer = setInterval(() => { if (!dragging) nextStep(); }, AUTO_MS);
+        }
+        btnPause.textContent = paused ? 'Reanudar' : 'Pausar';
+        btnPause.setAttribute('aria-label', paused ? 'Reanudar rotación automática del cubo' : 'Pausar rotación automática del cubo');
+      }
+
+      stage.addEventListener('pointerdown', (e) => {
+        dragging = true; moved = false; startX = e.clientX; startY = e.clientY;
+        rig.classList.remove('is-idle');
+        stage.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX, dy = e.clientY - startY;
+        if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+        rotY += dx * 0.55;
+        rotX = Math.max(-75, Math.min(75, rotX - dy * 0.55));
+        startX = e.clientX; startY = e.clientY;
+        rig.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      });
+      stage.addEventListener('pointerup', () => {
+        dragging = false;
+        rig.classList.add('is-idle');
+        if (!moved) nextStep();
+      });
+
+      btnTurn.addEventListener('click', () => nextStep());
+      btnPause.addEventListener('click', () => { paused = !paused; syncAuto(); });
+      reducedMotion.addEventListener('change', (e) => { if (e.matches) paused = true; syncAuto(); });
+
+      build();
+      renderUI();
+      syncAuto();
+    })();
+    /* ======================== FIN JS COMPONENTE CUBO 3D ======================== */
+  </script>
+</body>
+</html>

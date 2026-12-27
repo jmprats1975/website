@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada | e-ibz.com</title>
+  <meta name="description" content="La página que buscas no existe o se ha movido en e-ibz.com.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8F9FB;
+      --surface: #FFFFFF;
+      --ink: #141A26;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --yellow: #FACC15;
+      --yellow-hover: #EAB308;
+      --red: #EF4444;
+      --blue: #2563EB;
+      --green: #16A34A;
+      --orange: #F97316;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      @view-transition { navigation: auto; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-block-size: 100svh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(20, 26, 38, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 26, 38, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      line-height: 1.6;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 100;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .accent-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      block-size: 4px;
+    }
+    .accent-bar span:nth-child(1) { background: var(--red); }
+    .accent-bar span:nth-child(2) { background: var(--blue); }
+    .accent-bar span:nth-child(3) { background: var(--green); }
+    .accent-bar span:nth-child(4) { background: var(--orange); }
+    .accent-bar span:nth-child(5) { background: var(--yellow); }
+
+    header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-inline-size: 72rem;
+      margin-inline: auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Instrument Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .cube-mark {
+      display: grid;
+      grid-template-columns: repeat(2, 10px);
+      gap: 2px;
+      padding: 3px;
+      background: var(--ink);
+      border-radius: 5px;
+    }
+    .cube-mark i { display: block; inline-size: 10px; block-size: 10px; border-radius: 2px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 44px;
+      padding: 0.65rem 1.25rem;
+      border-radius: 0.6rem;
+      background: var(--yellow);
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 150ms ease;
+    }
+    .cta:hover { background: var(--yellow-hover); }
+
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 44px;
+      padding: 0.65rem 1.25rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .cta-secondary:hover { border-color: var(--ink); }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 3rem 1.25rem;
+    }
+
+    .card {
+      inline-size: min(100%, 40rem);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(20, 26, 38, 0.06);
+    }
+
+    .card-body {
+      padding: clamp(1.75rem, 4vw, 3rem);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #92400E;
+      margin-block-end: 1rem;
+    }
+
+    h1 {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      margin: 0 0 1rem;
+      text-wrap: balance;
+    }
+
+    p {
+      color: var(--muted);
+      margin: 0 0 1.75rem;
+      text-wrap: pretty;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    footer {
+      background: var(--ink);
+      color: #CBD5E1;
+      padding: 2rem 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-inline-size: 72rem;
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    footer a { color: #E2E8F0; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenido" class="skip-link visually-hidden">Saltar al contenido principal</a>
+
+  <header>
+    <div class="accent-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="header-inner">
+      <a href="/index.html" class="brand" aria-label="e-IBZ — Inicio">
+        <span class="cube-mark" aria-hidden="true">
+          <i style="background:var(--red)"></i>
+          <i style="background:var(--yellow)"></i>
+          <i style="background:var(--blue)"></i>
+          <i style="background:var(--green)"></i>
+        </span>
+        <span>e-ibz</span>
+      </a>
+      <nav aria-label="Principal">
+        <ul class="nav-links">
+          <li><a href="/servicios.html">Servicios</a></li>
+          <li><a href="/metodo.html">Método y Guía</a></li>
+          <li><a href="/laboratorio.html">Laboratorio</a></li>
+          <li><a href="/casos.html">Casos</a></li>
+        </ul>
+      </nav>
+      <a href="/contacto.html" class="cta">Diagnóstico</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="contenido">
+      <div class="accent-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="card-body">
+        <span class="badge">ERROR 404 · CARA NO ENCONTRADA</span>
+        <h1 id="contenido" tabindex="-1">Esta página no está en el cubo</h1>
+        <p>El enlace puede haber cambiado o la dirección contiene algún error. Vuelve al inicio o elige la cara que quieres resolver.</p>
+        <div class="actions">
+          <a href="/index.html" class="cta">Volver al inicio</a>
+          <a href="/servicios.html" class="cta-secondary">Ver servicios</a>
+          <a href="/contacto.html" class="cta-secondary">Contacto</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 e-IBZ · Eivissa, Ibiza</span>
+      <nav aria-label="Pie de página">
+        <ul class="footer-nav">
+          <li><a href="/index.html">Inicio</a></li>
+          <li><a href="/servicios.html">Servicios</a></li>
+          <li><a href="/contacto.html">Contacto</a></li>
+          <li><a href="/aviso-legal.html">Aviso legal</a></li>
+          <li><a href="/privacidad.html">Privacidad</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

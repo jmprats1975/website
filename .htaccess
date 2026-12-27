@@ -1,0 +1,11 @@
+# Página 404 personalizada en español (evita la 404 por defecto de Hostinger)
+ErrorDocument 404 /404.html
+
+# Desactivar listado de directorios
+Options -Indexes
+
+# Cabeceras de seguridad básicas
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

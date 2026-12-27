@@ -1,0 +1,31 @@
+<svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="e-ibz — Propuesta A: Prisma Modular">
+  <defs>
+    <linearGradient id="pa-indigo" x1="12" y1="24" x2="54" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338CA"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="pa-cyan" x1="50" y1="38" x2="88" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="pa-sun" x1="20" y1="10" x2="80" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Isotipo: Prisma hexagonal modular con "e" implícita -->
+  <g transform="translate(8, 6)">
+    <!-- Cara superior (Sol / Estrategia) -->
+    <path d="M42 4 L78 24 L42 44 L6 24 Z" fill="url(#pa-sun)"/>
+    <!-- Cara izquierda (Índigo Eléctrico) -->
+    <path d="M6 28 L39 46.5 L39 82 L6 63.5 Z" fill="url(#pa-indigo)"/>
+    <!-- Cara derecha dividida en 2 módulos (Cian + barra de señal) -->
+    <path d="M45 46.5 L78 28 L78 44 L45 62.5 Z" fill="url(#pa-cyan)"/>
+    <path d="M45 67 L78 48.5 L78 63.5 L45 82 Z" fill="#141A26"/>
+    <!-- Núcleo luminoso central -->
+    <circle cx="42" cy="24" r="5.5" fill="#FFFFFF" fill-opacity="0.92"/>
+  </g>
+  <!-- Tipografía geométrica -->
+  <text x="108" y="56" font-family="'Instrument Sans', 'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="44" letter-spacing="-1.8" fill="#141A26">e<tspan fill="#06B6D4">-</tspan><tspan fill="#4F46E5">ibz</tspan></text>
+  <text x="110" y="76" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600" font-size="11" letter-spacing="2.4" fill="#64748B">IDENTIDAD DIGITAL · IBIZA</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg viewBox="-4 0 272 118" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="e-ibz">
+  <defs>
+    <!-- Letras e, i, b, z en Índigo Eléctrico -->
+    <linearGradient id="eibz-indigo" x1="0" y1="26" x2="265" y2="115" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338CA"/>
+      <stop offset="50%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <!-- Flecha independiente en Cian Eléctrico -->
+    <linearGradient id="eibz-arrow-grad" x1="55" y1="98" x2="102" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <!-- Sol sobre la i -->
+  <circle cx="112" cy="22" r="10" fill="#FFC82C"/>
+  <g stroke="#FFC82C" stroke-width="3.2" stroke-linecap="round">
+    <line x1="112" y1="4" x2="112" y2="8"/>
+    <line x1="112" y1="36" x2="112" y2="40"/>
+    <line x1="94" y1="22" x2="98" y2="22"/>
+    <line x1="126" y1="22" x2="130" y2="22"/>
+    <line x1="99" y1="9" x2="102" y2="12"/>
+    <line x1="122" y1="32" x2="125" y2="35"/>
+    <line x1="125" y1="9" x2="122" y2="12"/>
+    <line x1="102" y1="32" x2="99" y2="35"/>
+  </g>
+  <!-- Letra e (separada de la flecha) -->
+  <path id="eibz-letter-e" d="M62 84 C62 62, 46 48, 28 48 C10 48, -2 62, -2 82 C-2 103, 11 116, 31 116 C45 116, 54 110, 62 100 L55 92 C48 99, 41 102, 31 102 C20 102, 14 95, 13 86 L62 86 Z M14 75 C16 66, 21 61, 29 61 C38 61, 44 66, 45 75 Z" fill="url(#eibz-indigo)"/>
+  <!-- Flecha con color independiente -->
+  <path id="eibz-arrow" d="M54.5 92.3 L82 74 L82 64 L102 80 L82 96 L82 86 L61.5 100.3 Z" fill="url(#eibz-arrow-grad)"/>
+  <!-- Letra i -->
+  <path d="M104 50 L121 50 L121 65 L104 78 Z" fill="url(#eibz-indigo)"/>
+  <path d="M104 86 L121 73 L121 115 L104 115 Z" fill="url(#eibz-indigo)"/>
+  <!-- Letra b -->
+  <path d="M134 26 L151 26 L151 58 C156 51, 164 48, 173 48 C191 48, 203 62, 203 82 C203 102, 191 116, 173 116 C163 116, 155 112, 150 105 L150 115 L134 115 Z M168 102 C179 102, 186 94, 186 82 C186 70, 179 62, 168 62 C157 62, 150 70, 150 82 C150 94, 157 102, 168 102 Z" fill="url(#eibz-indigo)"/>
+  <!-- Letra z -->
+  <path d="M213 50 L264 50 L264 62 L232 101 L265 101 L265 115 L211 115 L211 103 L243 64 L213 64 Z" fill="url(#eibz-indigo)"/>
+</svg>
