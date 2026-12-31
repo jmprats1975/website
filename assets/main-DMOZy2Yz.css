@@ -3781,3 +3781,12 @@ main [role="tab"][aria-selected="true"] {
   border: 1.5px solid var(--dw-ink);
   box-shadow: 3px 3px 0 var(--dw-ink);
 }
+.dw-faces-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+@media (min-width: 640px) {
+  .dw-faces-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

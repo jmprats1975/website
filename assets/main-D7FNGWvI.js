@@ -13779,7 +13779,7 @@ function HeroSection({ onSelectService }) {
 								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 pt-3 text-left",
+								className: "max-w-4xl mx-auto dw-faces-grid gap-4 sm:gap-5 pt-3 text-left",
 								"data-testid": "hero-rubik-faces",
 								children: HERO_FACES.map((face) => {
 									const isSolved = hoveredFace === face.key;
