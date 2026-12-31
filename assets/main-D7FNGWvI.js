@@ -13137,25 +13137,6 @@ var SERVICES = [
 		deliverableNote: "Arquitectura verbal completa de portada, servicios y páginas clave",
 		videoUrl: LIVE_VIDEOS.textos,
 		posterUrl: LIVE_POSTERS.textos
-	},
-	{
-		key: "ia",
-		index: "04",
-		shortLabel: "Consultoría en IA",
-		faceLabel: "Cara 04",
-		contactArea: "Consultoría en IA",
-		accentHex: "#F27D24",
-		accentTintBg: "bg-[#F27D24]/10",
-		accentText: "text-[#B8540A]",
-		title: "Multiplica tu productividad sin perder tu voz humana",
-		summary: "Flujos prácticos con inteligencia artificial para producir más rápido sin perder tu voz humana.",
-		description: "Implementamos flujos de trabajo prácticos con IA para que tu equipo ahorre horas cada semana con criterio estratégico.",
-		bullets: [
-			"Asistentes y flujos a medida para estructurar contenidos, guiones y propuestas.",
-			"Formación práctica adaptada a despachos, empresas y profesionales en Ibiza.",
-			"Auditoría de herramientas digitales para modernizar tus procesos de comunicación."
-		],
-		deliverableNote: "Flujos configurados con tu tono de marca y formación práctica al equipo"
 	}
 ];
 var METHOD_PHASES = [
@@ -13395,8 +13376,7 @@ var CONTACT_AREAS = [
 	"Identidad Digital Integral",
 	"Oratoria e Impacto",
 	"Gestión de Redes Sociales",
-	"Textos y Redacción Profesional",
-	"Consultoría en IA"
+	"Textos y Redacción Profesional"
 ];
 // src/components/HeroSection.tsx
 var CUBE_COLORS = {
@@ -13463,25 +13443,6 @@ var HERO_FACES = [
 			CUBE_COLORS.G,
 			CUBE_COLORS.R
 		]
-	},
-	{
-		key: "ia",
-		code: "Cara 04",
-		notation: "L",
-		label: "IA aplicada",
-		tagline: "Sistemas con criterio",
-		accentHex: CUBE_COLORS.O,
-		scrambled: [
-			CUBE_COLORS.O,
-			CUBE_COLORS.R,
-			CUBE_COLORS.O,
-			CUBE_COLORS.Y,
-			CUBE_COLORS.O,
-			CUBE_COLORS.B,
-			CUBE_COLORS.G,
-			CUBE_COLORS.O,
-			CUBE_COLORS.O
-		]
 	}
 ];
 function HeroSection({ onSelectService }) {
@@ -13506,7 +13467,7 @@ function HeroSection({ onSelectService }) {
 												className: "w-2.5 h-2.5 rounded-full bg-[#E84D24] inline-block shrink-0",
 												"aria-hidden": "true"
 											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Identidad Digital · Eivissa, Ibiza · Web, Vídeo e IA" })
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Identidad Digital · Eivissa, Ibiza · Página Web, Redes y Oratoria" })
 										]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("h1", {
@@ -13818,7 +13779,7 @@ function HeroSection({ onSelectService }) {
 								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 pt-3 text-left",
+								className: "max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 pt-3 text-left",
 								"data-testid": "hero-rubik-faces",
 								children: HERO_FACES.map((face) => {
 									const isSolved = hoveredFace === face.key;

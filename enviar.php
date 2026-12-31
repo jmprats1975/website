@@ -115,7 +115,6 @@ $allowedAreas = [
     'Oratoria e Impacto',
     'Gestión de Redes Sociales',
     'Textos y Redacción Profesional',
-    'Consultoría en IA',
 ];
 $area = in_array($areaRaw, $allowedAreas, true) ? $areaRaw : $allowedAreas[0];
 
