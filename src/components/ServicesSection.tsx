@@ -130,14 +130,23 @@ export function ServicesSection({
               <span aria-hidden="true">·</span>
               <span>Cuatro caras de una misma estrategia</span>
             </p>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141A26] text-balance">
-              Tu Identidad Digital no se crea por arte de magia de un día para otro: exige constancia
-              y tener claro qué hacer, cómo hacerlo y cuándo hacerlo.
+            <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141A26] text-balance leading-[1.22]">
+              <span className="bg-[#FFC82C] text-[#141A26] px-2.5 py-0.5 rounded-lg box-decoration-clone">
+                Identidad Digital
+              </span>{" "}
+              reconocible, coherente y ordenada. Así proyectas una{" "}
+              <span className="bg-[#3674B5]/20 text-[#28466E] px-2.5 py-0.5 rounded-lg box-decoration-clone">
+                Imagen Positiva
+              </span>{" "}
+              y generas{" "}
+              <span className="bg-[#3674B5]/20 text-[#28466E] px-2.5 py-0.5 rounded-lg box-decoration-clone">
+                Confianza
+              </span>
+              .
             </h1>
             <p className="text-base sm:text-lg text-[#475266] leading-relaxed text-pretty">
-              En e-ibz te ayudamos a que tus textos den en la diana, que tus redes sociales brillen,
-              que tu imagen y tu voz aporten valor a tu empresa y te ayudamos a introducir la IA en tu
-              negocio.
+              Página Web + Redes Sociales + Vídeos: tres piezas que en segundos te dan autoridad o
+              te pasan factura.
             </p>
           </div>
         </div>

@@ -37,14 +37,15 @@ export const SERVICES: readonly ServiceItem[] = [
     accentHex: '#E52534',
     accentTintBg: 'bg-[#E52534]/8',
     accentText: 'text-[#C81E2B]',
-    title: 'Domina el escenario, la cámara y la estructura de tu discurso',
-    summary: 'Entrenamiento para directivos, portavoces y figuras públicas que quieren dominar sala, micrófono y cámara.',
+    title: 'El vídeo manda en el internet actual: domina la cámara, tu voz persuasiva y el escenario',
+    summary:
+      'En el internet actual, el vídeo es la pieza clave que decide en segundos si convences o pasas desapercibido. Entrenamos tu discurso y tu voz persuasiva para ganar autoridad.',
     description:
-      'Para directivos, portavoces y profesionales en Ibiza que necesitan comunicar con seguridad, claridad y autoridad desde la primera frase.',
+      'En el internet de hoy, el vídeo se ha convertido en la pieza clave: ya nadie lee primero, primero te ve y te escucha. En cuestión de segundos, tu presencia ante la cámara y la fuerza de una voz persuasiva deciden si generas confianza o si tu mensaje se diluye entre el ruido. Los profesionales en Ibiza necesitan comunicar con seguridad, claridad y autoridad desde la primera frase —ya sea en vídeo, en redes, frente a un cliente o en un escenario— para transformar cada intervención en una oportunidad real.',
     bullets: [
-      'Estructura lógica de alto impacto: apertura magnética, 3 ideas clave y cierre memorable.',
-      'Control de voz, ritmo, lenguaje corporal y conexión real con tu audiencia.',
-      'Gestión del miedo escénico y entrenamiento práctico ante medios o cámara.',
+      'Voz persuasiva, ritmo y lenguaje corporal: entonación, pausas y presencia ante cámara que transmiten credibilidad real.',
+      'Estructura lógica de alto impacto para vídeo y sala: gancho en los primeros 5 segundos, 3 ideas clave y cierre memorable.',
+      'Control del miedo escénico y entrenamiento práctico grabado para dominar la cámara, el micrófono y cualquier entrevista.',
     ],
     deliverableNote: 'Guion maestro, ensayos grabados y corrección de puesta en escena',
     videoUrl: LIVE_VIDEOS.oratoria,
@@ -58,14 +59,15 @@ export const SERVICES: readonly ServiceItem[] = [
     accentHex: '#38A852',
     accentTintBg: 'bg-[#38A852]/10',
     accentText: 'text-[#217A36]',
-    title: 'Contenido con criterio que convierte atención en clientes',
-    summary: 'Calendario editorial, vídeo ágil y narrativa coherente para convertir seguidores en clientes reales.',
+    title: 'Tus redes sociales son tu escaparate las 24 horas del día: haz que trabajen a tu favor',
+    summary:
+      'Publicar sin rumbo resta. Construimos redes sociales ordenadas, reconocibles y constantes que proyectan autoridad y atraen clientes en Ibiza.',
     description:
-      'Dejamos atrás las publicaciones improvisadas para construir canales coherentes que proyecten profesionalidad real.',
+      'Tus clientes potenciales revisan tus redes sociales antes de llamarte o entrar por tu puerta. Si encuentran un perfil abandonado o publicaciones improvisadas, la confianza cae en segundos. Diseñamos y gestionamos canales coherentes, con ritmo constante y piezas de vídeo y diseño que reflejan la calidad real de tu trabajo.',
     bullets: [
-      'Calendario editorial alineado con los objetivos comerciales de tu empresa.',
-      'Guionización y producción de piezas visuales y vídeo corto directo al grano.',
-      'Coherencia estética y narrativa entre tus redes sociales y tu página web.',
+      'Calendario editorial estratégico y constante, alineado con los objetivos reales de tu negocio.',
+      'Guionización y producción de vídeo corto y piezas visuales directas al grano que captan atención en segundos.',
+      'Coherencia total de tono, estética e identidad entre tus redes sociales y tu página web.',
     ],
     deliverableNote: 'Plan mensual de contenidos, guiones de vídeo corto y guía de estilo',
     videoUrl: LIVE_VIDEOS.redes,
@@ -79,14 +81,15 @@ export const SERVICES: readonly ServiceItem[] = [
     accentHex: '#3674B5',
     accentTintBg: 'bg-[#3674B5]/10',
     accentText: 'text-[#1F5894]',
-    title: 'Copywriting claro, persuasivo y libre de ruido técnico',
-    summary: 'Copywriting persuasivo para webs, artículos de autoridad y notas de prensa sin paja ni tecnicismos.',
+    title: 'En internet no se lee, se escanea: ni más ni menos palabras de la cuenta',
+    summary:
+      'Quien entra a tu web solo ve títulos y portadas. Escribimos con la medida justa para que quien escanea se detenga, confíe y actúe.',
     description:
-      'Traducimos servicios complejos en mensajes directos que generan confianza inmediata y empujan a la acción.',
+      'En internet apenas se lee: la gente escanea, pasa la vista por títulos y portadas y decide en segundos si se queda o se marcha. Por eso escribimos usando ni más ni menos palabras de la cuenta. Nosotros hacemos que tus titulares frenen el desplazamiento, que tus mensajes se entiendan de un vistazo y que cada frase lleve a tu cliente exactamente adonde necesitas.',
     bullets: [
-      'Redacción completa de páginas web enfocadas en el beneficio real del cliente.',
-      'Artículos de autoridad, notas de prensa y comunicación institucional.',
-      'Limpieza y reescritura de textos actuales para multiplicar la conversión.',
+      'Titulares, portadas y jerarquía visual diseñados para quien escanea rápido desde móvil u ordenador.',
+      'Redacción precisa sin paja ni tecnicismos: ni más ni menos palabras de la cuenta para generar confianza en segundos.',
+      'Artículos de autoridad, notas de prensa y reescritura de webs existentes para convertir visitas en contactos.',
     ],
     deliverableNote: 'Arquitectura verbal completa de portada, servicios y páginas clave',
     videoUrl: LIVE_VIDEOS.textos,
@@ -305,7 +308,7 @@ export const GUIDE_STEPS: readonly GuideStep[] = [
     accentHex: '#F27D24',
     title: 'Entrenamos tu discurso para cámara, sala y medios',
     description:
-      'Preparamos a directivos, portavoces y profesionales para defender su proyecto con seguridad, ritmo y credibilidad en cualquier escenario.',
+      'Preparamos a profesionales en Ibiza para dominar la cámara, potenciar una voz persuasiva y defender su proyecto con seguridad, claridad y autoridad.',
     checklist: [
       'Estructura de discurso magnético: apertura, 3 ideas fuerza y cierre.',
       'Práctica real ante cámara y micrófono con corrección de voz y postura.',

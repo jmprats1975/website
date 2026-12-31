@@ -12068,7 +12068,7 @@ var HERO_CUBE_STATES = [
 	{
 		move: "RESUELTO",
 		stepNumber: "06",
-		label: "Cubo resuelto con La Lógica e-IBZ: coherencia total",
+		label: "Cubo resuelto con La Lógica e-ibz: coherencia total",
 		accentHex: "#38A852",
 		layer: null,
 		pulseTransform: "",
@@ -12327,7 +12327,7 @@ function buildMailtoUrl(values) {
 	const mensaje = values.mensaje.trim();
 	const subject = `Consulta e-ibz.com (${area}) - ${nombre}`;
 	const body = `Nombre/Entidad: ${nombre}\nEmail: ${email}\nÁrea: ${area}\n\nMensaje:\n${mensaje}`;
-	return `mailto:jmprats@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+	return `mailto:idigital@e-ibz.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 var PAGE_ROUTES = {
 	inicio: "index.html",
@@ -12876,7 +12876,7 @@ function Header({ currentPage, activeService, onSelectService }) {
 		return () => document.removeEventListener("keydown", onKeyDown);
 	}, [mobileOpen]);
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("header", {
-		className: "sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90",
+		className: "sticky top-0 z-40 bg-[#FAF5EC]/95 backdrop-blur-md border-b-[1.5px] border-[#142038]",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "grid grid-cols-5 h-[3px] w-full",
@@ -12962,7 +12962,7 @@ function Header({ currentPage, activeService, onSelectService }) {
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
 							href: PAGE_ROUTES.contacto,
 							"aria-current": currentPage === "contacto" ? "page" : void 0,
-							className: `eibz-cta-btn hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-[15px] font-bold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3674B5] ${currentPage === "contacto" ? "bg-[#141A26] text-white" : "bg-[#FFC82C] text-[#141A26] hover:bg-[#F5BC1A]"}`,
+							className: `dw-btn-primary hidden sm:inline-flex !py-2 !px-4 !text-[14px] whitespace-nowrap shrink-0 ${currentPage === "contacto" ? "!bg-[#E84D24] !shadow-[3px_3px_0_#142038]" : ""}`,
 							children: [
 								"Diagnóstico",
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "eibz-cta-arrow", "aria-hidden": "true", children: "→" })
@@ -13018,14 +13018,73 @@ var LIVE_VIDEOS = {
 	explicativo: "https://www.e-ibz.com/video_explicativo_eibz.mp4",
 	oratoria: "https://www.e-ibz.com/video_oratoria.mp4",
 	redes: "https://www.e-ibz.com/video_redessociales.mp4",
-	textos: "https://www.e-ibz.com/video_textos.mp4"
+	textos: "https://www.e-ibz.com/video_textos.mp4",
+	diagnostico: "/video_diagnostico.mp4"
 };
 var LIVE_POSTERS = {
-	explicativo: "/poster-explicativo.webp",
-	oratoria: "/poster-oratoria.webp",
-	redes: "/poster-redes.webp",
-	textos: "/poster-textos.webp"
+	explicativo: "/poster-explicativo.webp?v=2",
+	oratoria: "/poster-oratoria.webp?v=2",
+	redes: "/poster-redes.webp?v=2",
+	textos: "/poster-textos.webp?v=2",
+	diagnostico: "/poster-diagnostico.webp"
 };
+function EibzVideoPlayer({ id, src, poster, label = "Reproducir vídeo", lazy = true }) {
+	const videoRef = import_react.useRef(null);
+	const [isPlaying, setIsPlaying] = import_react.useState(false);
+	import_react.useEffect(() => {
+		setIsPlaying(false);
+	}, [src]);
+	const handlePlayClick = () => {
+		const el = videoRef.current;
+		if (!el) return;
+		const p = el.play();
+		if (p && typeof p.catch === "function") p.catch(() => {});
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "eibz-video-wrap",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("video", {
+				ref: videoRef,
+				id,
+				src,
+				poster,
+				width: 1280,
+				height: 720,
+				loading: lazy ? "lazy" : void 0,
+				controls: true,
+				playsInline: true,
+				preload: "none",
+				onPlay: () => setIsPlaying(true),
+				onPause: () => setIsPlaying(false),
+				onEnded: () => setIsPlaying(false),
+				className: "w-full h-full object-cover",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("source", {
+						src,
+						type: "video/mp4"
+					}),
+					"Tu navegador no soporta la reproducción de vídeo HTML5."
+				]
+			}),
+			!isPlaying && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "eibz-play-overlay",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: handlePlayClick,
+					"aria-label": label,
+					className: "eibz-play-circle",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("svg", {
+						viewBox: "0 0 24 24",
+						fill: "currentColor",
+						className: "eibz-play-icon",
+						"aria-hidden": "true",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M8 5.14v13.72a1 1 0 0 0 1.52.85l11.16-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" })
+					})
+				})
+			})
+		]
+	});
+}
 var SERVICES = [
 	{
 		key: "oratoria",
@@ -13036,13 +13095,14 @@ var SERVICES = [
 		accentHex: "#E52534",
 		accentTintBg: "bg-[#E52534]/8",
 		accentText: "text-[#C81E2B]",
-		title: "Domina el escenario, la cámara y la estructura de tu discurso",
-		summary: "Entrenamiento para directivos, portavoces y figuras públicas que quieren dominar sala, micrófono y cámara.",
-		description: "Para directivos, portavoces y profesionales en Ibiza que necesitan comunicar con seguridad, claridad y autoridad desde la primera frase.",
+		title: "El Vídeo manda en internet: luces, cámara y… ¡acción!",
+		titleHighlight: "Vídeo manda",
+		summary: "Un buen orador no solo habla correctamente: conecta con la audiencia y sus ideas generan impacto. Te ayudamos en Ibiza a enfrentarte a la cámara y que tu puesta en escena y tu voz sean persuasivas.",
+		description: "Es la pieza clave: nadie lee primero, antes te ven y te escuchan. En segundos tu presencia y tu voz ante la cámara persuaden o diluyen tu mensaje. Cualquier profesional en Ibiza necesita comunicar con seguridad, claridad y autoridad desde la primera frase —ya sea en vídeo, en redes o frente a un cliente— para transformar cada intervención en una oportunidad.",
 		bullets: [
-			"Estructura lógica de alto impacto: apertura magnética, 3 ideas clave y cierre memorable.",
-			"Control de voz, ritmo, lenguaje corporal y conexión real con tu audiencia.",
-			"Gestión del miedo escénico y entrenamiento práctico ante medios o cámara."
+			"Tu voz es la carta de presentación, el ritmo del mensaje engancha y tu lenguaje corporal seduce: entonación correcta, pausas estratégicas y puesta en escena medida al milímetro.",
+			"Estructura el mensaje para un alto impacto: gancho en los primeros 5 segundos, tus 3 ideas clave y cierre.",
+			"Control del miedo escénico con entrenamiento frente a la cámara."
 		],
 		deliverableNote: "Guion maestro, ensayos grabados y corrección de puesta en escena",
 		videoUrl: LIVE_VIDEOS.oratoria,
@@ -13057,13 +13117,14 @@ var SERVICES = [
 		accentHex: "#38A852",
 		accentTintBg: "bg-[#38A852]/10",
 		accentText: "text-[#217A36]",
-		title: "Contenido con criterio que convierte atención en clientes",
-		summary: "Calendario editorial, vídeo ágil y narrativa coherente para convertir seguidores en clientes reales.",
-		description: "Dejamos atrás las publicaciones improvisadas para construir canales coherentes que proyecten profesionalidad real.",
+		title: "Tus Redes Sociales son tu escaparate iluminado 24 horas al día: si lo decoras correctamente y lo mantienes ordenado hará que tu empresa brille.",
+		titleHighlight: "Redes Sociales",
+		summary: "Si lo decoras correctamente y lo mantienes ordenado hará que tu empresa brille. Construimos redes sociales ordenadas, reconocibles y constantes en Ibiza.",
+		description: "Tus clientes potenciales revisan tus redes sociales antes de llamarte o entrar por tu puerta. Si encuentran un perfil abandonado o publicaciones improvisadas, la confianza cae en segundos. Diseñamos y gestionamos canales coherentes, con ritmo constante y piezas de vídeo y diseño que reflejan la calidad real de tu trabajo.",
 		bullets: [
-			"Calendario editorial alineado con los objetivos comerciales de tu empresa.",
-			"Guionización y producción de piezas visuales y vídeo corto directo al grano.",
-			"Coherencia estética y narrativa entre tus redes sociales y tu página web."
+			"Calendario editorial estratégico y constante, alineado con los objetivos reales de tu negocio.",
+			"Guionización y producción de vídeo corto y piezas visuales directas al grano que captan atención en segundos.",
+			"Coherencia total de tono, estética e identidad entre tus redes sociales y tu página web."
 		],
 		deliverableNote: "Plan mensual de contenidos, guiones de vídeo corto y guía de estilo",
 		videoUrl: LIVE_VIDEOS.redes,
@@ -13078,13 +13139,14 @@ var SERVICES = [
 		accentHex: "#3674B5",
 		accentTintBg: "bg-[#3674B5]/10",
 		accentText: "text-[#1F5894]",
-		title: "Copywriting claro, persuasivo y libre de ruido técnico",
-		summary: "Copywriting persuasivo para webs, artículos de autoridad y notas de prensa sin paja ni tecnicismos.",
-		description: "Traducimos servicios complejos en mensajes directos que generan confianza inmediata y empujan a la acción.",
+		title: "En las pantallas los textos no se leen, se Escanean. Escribe claro, corto y ve al grano.",
+		titleHighlight: "se Escanean",
+		summary: "Quien entra a tu web solo ve títulos y portadas. Escribimos claro, corto y al grano para que quien escanea se detenga, confíe y actúe.",
+		description: "En internet apenas se lee: la gente escanea, pasa la vista por títulos y portadas y decide en segundos si se queda o se marcha. Por eso escribimos usando ni más ni menos palabras de la cuenta. Nosotros hacemos que tus titulares frenen el desplazamiento, que tus mensajes se entiendan de un vistazo y que cada frase lleve a tu cliente exactamente adonde necesitas.",
 		bullets: [
-			"Redacción completa de páginas web enfocadas en el beneficio real del cliente.",
-			"Artículos de autoridad, notas de prensa y comunicación institucional.",
-			"Limpieza y reescritura de textos actuales para multiplicar la conversión."
+			"Titulares, portadas y jerarquía visual diseñados para quien escanea rápido desde móvil u ordenador.",
+			"Redacción precisa sin paja ni tecnicismos: ni más ni menos palabras de la cuenta para generar confianza en segundos.",
+			"Artículos de autoridad, notas de prensa y reescritura de webs existentes para convertir visitas en contactos."
 		],
 		deliverableNote: "Arquitectura verbal completa de portada, servicios y páginas clave",
 		videoUrl: LIVE_VIDEOS.textos,
@@ -13137,7 +13199,7 @@ var METHOD_PHASES = [
 		label: "Cara Resuelta",
 		title: "Resolución: Coherencia total",
 		description: "Orientamos cada esquina para que todas tus caras muestren un mensaje nítido que genera confianza y ventas.",
-		statusTitle: "Estado 03 · Resolución e-IBZ",
+		statusTitle: "Estado 03 · Resolución e-ibz",
 		statusCaption: "Identidad resuelta: coherencia total en textos, redes y oratoria.",
 		accentHex: "#38A852"
 	}
@@ -13256,7 +13318,7 @@ var GUIDE_STEPS = [
 		duration: "2–3 sesiones",
 		accentHex: "#F27D24",
 		title: "Entrenamos tu discurso para cámara, sala y medios",
-		description: "Preparamos a directivos, portavoces y profesionales para defender su proyecto con seguridad, ritmo y credibilidad en cualquier escenario.",
+		description: "Preparamos a profesionales en Ibiza para dominar la cámara, potenciar una voz persuasiva y defender su proyecto con seguridad, claridad y autoridad.",
 		checklist: [
 			"Estructura de discurso magnético: apertura, 3 ideas fuerza y cierre.",
 			"Práctica real ante cámara y micrófono con corrección de voz y postura.",
@@ -13437,391 +13499,468 @@ var HERO_FACES = [
 	}
 ];
 function HeroSection({ onSelectService }) {
-	const [stepIndex, setStepIndex] = import_react.useState(5);
-	const [isAutoPlaying, setIsAutoPlaying] = import_react.useState(true);
 	const [hoveredFace, setHoveredFace] = import_react.useState(null);
-	const [pulsingLayer, setPulsingLayer] = import_react.useState(null);
-	const [showTurnIndicator, setShowTurnIndicator] = import_react.useState(false);
-	const currentState = HERO_CUBE_STATES[stepIndex];
-	const advanceCube = () => {
-		setStepIndex((prev) => {
-			const nextIdx = getNextHeroStep(prev);
-			const nextState = HERO_CUBE_STATES[nextIdx];
-			if (nextState.layer) {
-				setPulsingLayer(nextState.layer);
-				setShowTurnIndicator(true);
-				window.setTimeout(() => {
-					setPulsingLayer(null);
-					setShowTurnIndicator(false);
-				}, 360);
-			}
-			return nextIdx;
-		});
-	};
-	import_react.useEffect(() => {
-		if (!isAutoPlaying) return;
-		const timer = window.setInterval(() => {
-			advanceCube();
-		}, 2800);
-		return () => window.clearInterval(timer);
-	}, [isAutoPlaying]);
-	return /* @__PURE__ */ import_jsx_runtime.jsx("section", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		id: "inicio",
-		className: "studio-grid-bg border-b border-slate-200/90",
-		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-16 lg:pt-14 lg:pb-24 space-y-12",
-			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "grid grid-cols-5 h-[4px] w-full",
-					"aria-hidden": "true",
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "bg-[#E52534]" }),
-						/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "bg-[#3674B5]" }),
-						/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "bg-[#38A852]" }),
-						/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "bg-[#F27D24]" }),
-						/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "bg-[#FFC82C]" })
-					]
-				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "p-5 sm:p-8 lg:p-10 grid lg:grid-cols-12 gap-8 items-center",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "lg:col-span-6 min-w-0 flex flex-col justify-between space-y-5",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("section", {
+				className: "dw-hero-bg border-b-[1.5px] border-[#142038] pt-10 pb-14 sm:pt-14 sm:pb-16",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "max-w-7xl mx-auto px-5 sm:px-8",
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "grid lg:grid-cols-12 gap-8 lg:gap-12 items-center",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-wrap items-center justify-between gap-3",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-2.5 min-w-0",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "w-2.5 h-2.5 rounded-[2px] shrink-0 transition-colors duration-300",
-											style: { backgroundColor: currentState.accentHex },
-											"aria-hidden": "true"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "font-mono text-xs font-semibold text-[#141A26] whitespace-nowrap",
-											children: currentState.move
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-slate-300",
-											"aria-hidden": "true",
-											children: "/"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-xs text-[#475266] truncate",
-											children: "www.e-ibz.com · Eivissa"
-										})
-									]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-1.5 shrink-0",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "button",
-										onClick: () => setIsAutoPlaying((prev) => !prev),
-										"aria-label": isAutoPlaying ? "Pausar rotación automática del cubo" : "Reanudar rotación automática del cubo",
-										className: "inline-flex items-center justify-center w-8 h-8 rounded-md border border-slate-200 text-[#475266] hover:text-[#141A26] hover:bg-slate-50 transition-colors cursor-pointer",
-										children: isAutoPlaying ? /* @__PURE__ */ import_jsx_runtime.jsx(Pause, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-3.5 h-3.5" })
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: advanceCube,
-										className: "inline-flex items-center gap-1.5 px-3 h-8 rounded-md bg-slate-100 hover:bg-slate-200/80 text-[#141A26] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCw, {
-											className: "w-3.5 h-3.5",
-											"aria-hidden": "true"
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Girar cubo" })]
-									})]
-								})]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-								type: "button",
-								onClick: advanceCube,
-								"aria-label": "Ejecutar el siguiente movimiento del cubo e-ibz",
-								className: "w-full block py-3 sm:py-5 rounded-xl bg-gradient-to-b from-white to-[#F8F9FB] hover:to-slate-50 border border-slate-100 transition-colors cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3674B5]",
-								children: /* @__PURE__ */ import_jsx_runtime.jsx(EibzLogoSvg, {
-									colors: currentState.colors,
-									activeLayer: pulsingLayer,
-									pulseTransform: currentState.pulseTransform,
-									showTurnIndicator,
-									animated: true
-								})
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-wrap items-center justify-between gap-3 pt-1",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "text-xs sm:text-sm font-medium text-[#475266]",
-									"data-testid": "hero-cube-status",
-									children: [
-										currentState.stepNumber,
-										" · ",
-										currentState.label
-									]
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "flex items-center gap-1.5 shrink-0",
-									"aria-hidden": "true",
-									children: HERO_CUBE_STATES.map((state, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "h-1.5 rounded-full transition-all duration-300",
-										style: {
-											width: idx === stepIndex ? "20px" : "7px",
-											backgroundColor: idx <= stepIndex ? state.accentHex : "#E2E8F0"
-										}
-									}, state.stepNumber))
-								})]
-							})
-						]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "lg:col-span-6 min-w-0 flex flex-col space-y-4",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "w-full aspect-video rounded-xl overflow-hidden border border-slate-200 bg-[#141A26]",
-							children: /* @__PURE__ */ import_jsx_runtime.jsxs("video", {
-								id: "hero-inline-video",
-								src: LIVE_VIDEOS.explicativo,
-								poster: LIVE_POSTERS.explicativo,
-								width: 1280,
-								height: 720,
-								controls: true,
-								playsInline: true,
-								preload: "metadata",
-								className: "w-full h-full object-cover",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("source", {
-									src: LIVE_VIDEOS.explicativo,
-									type: "video/mp4"
-								}), "Tu navegador no soporta la reproducción de vídeo HTML5."]
-							})
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "min-w-0",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "font-mono text-xs font-semibold text-[#28466E] block",
-								children: "VÍDEO E-IBZ"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-sm text-[#475266]",
-								children: "Descubre cómo ordenamos tu web, redes y oratoria paso a paso."
-							})]
-						})]
-					})]
-				})]
-			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "max-w-5xl mx-auto text-center space-y-6",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("h1", {
-						className: "max-w-4xl mx-auto font-display text-[clamp(2rem,3.8vw,3.35rem)] leading-[1.1] tracking-[-0.025em] font-bold text-[#141A26] text-balance",
-						children: [
-							"Tu Página Web ",
-							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-[#E52534]",
-								children: "+"
-							}),
-							" tus Redes Sociales",
-							" ",
-							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-[#38A852]",
-								children: "+"
-							}),
-							" tu Forma de Comunicar",
-							" ",
-							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-[#F27D24]",
-								children: "="
-							}),
-							" ",
-							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "bg-[#FFC82C] text-[#141A26] px-2.5 py-0.5 rounded-lg box-decoration-clone",
-								children: "tu Identidad Digital"
-							})
-						]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "space-y-4 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed text-[#475266] text-pretty",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-								className: "text-[#141A26] font-semibold",
-								children: "50 milisegundos."
-							}),
-							" Menos de lo que tardas en parpadear. Ese es el tiempo que necesita un visitante para juzgar tu web: si proyectas una imagen profesional, activas su",
-							" ",
-							/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-								className: "text-[#141A26] font-semibold",
-								children: "«modo confianza»"
-							}),
-							", tus ideas ganan credibilidad y tu proyecto convence."
-						] }), /* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
-							"Si, por el contrario, el diseño parece descuidado, salta el",
-							" ",
-							/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-								className: "text-[#141A26] font-semibold",
-								children: "«modo alarma»"
-							}),
-							" y aparecen las dudas. Aunque tu producto o servicio sea excelente, una mala presentación hace que lo bueno sea percibido como mediocre."
-						] })]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "max-w-3xl mx-auto rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 text-left",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "px-5 py-3 rounded-xl bg-[#FFC82C]/20 border border-[#FFC82C] font-display text-4xl sm:text-5xl font-bold text-[#141A26] tabular-nums shrink-0",
-							children: "75%"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "font-display text-xl sm:text-2xl font-bold text-[#141A26] leading-snug text-balance",
-							children: [
-								"Alrededor del",
-								" ",
-								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "underline decoration-[#E52534] decoration-3 underline-offset-4",
-									children: "75% de los consumidores"
-								}),
-								" ",
-								"juzgan la credibilidad de una empresa únicamente basándose en el diseño de su sitio web."
-							]
-						})]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-						className: "font-display text-lg sm:text-2xl font-bold tracking-tight",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-[#E52534]",
-								children: "COHERENCIA,"
-							}),
-							" ",
-							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-[#3674B5]",
-								children: "PROFESIONALIDAD"
-							}),
-							" ",
-							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-[#141A26]",
-								children: "Y"
-							}),
-							" ",
-							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-[#38A852]",
-								children: "DISEÑO."
-							})
-						]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 pt-3 text-left",
-						"data-testid": "hero-rubik-faces",
-						children: HERO_FACES.map((face) => {
-							const isSolved = hoveredFace === face.key;
-							return /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-								href: buildPageHref("servicios", { servicio: face.key }),
-								onClick: () => onSelectService?.(face.key),
-								onMouseEnter: () => setHoveredFace(face.key),
-								onMouseLeave: () => setHoveredFace((prev) => prev === face.key ? null : prev),
-								onFocus: () => setHoveredFace(face.key),
-								onBlur: () => setHoveredFace((prev) => prev === face.key ? null : prev),
-								"data-testid": `rubik-face-${face.key}`,
-								"data-solved": isSolved ? "true" : "false",
-								className: "group relative bg-white rounded-2xl border-2 border-[#141A26]/12 hover:border-[#141A26] shadow-[0_5px_0_rgba(20,26,38,0.12)] hover:shadow-[0_8px_0_#141A26] hover:-translate-y-1 active:translate-y-0 active:shadow-[0_2px_0_#141A26] transition-all duration-200 overflow-hidden flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3674B5]",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "bg-[#141A26] p-3.5 sm:p-4 flex flex-col gap-3",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center justify-between gap-2",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "font-mono text-[11px] font-semibold tracking-wider text-slate-300 uppercase",
-											children: face.code
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "font-mono text-[10px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded-[4px] transition-colors duration-200",
-											style: {
-												backgroundColor: isSolved ? face.accentHex : "rgba(255, 255, 255, 0.1)",
-												color: "#FFFFFF"
-											},
-											children: isSolved ? "RESUELTA" : `GIRO ${face.notation}`
-										})]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "w-full max-w-[136px] mx-auto",
-										"aria-hidden": "true",
-										children: /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
-											viewBox: "0 0 120 120",
-											className: "w-full h-auto block",
-											role: "presentation",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
-												x: "2",
-												y: "2",
-												width: "116",
-												height: "116",
-												rx: "14",
-												fill: "#0B0F17",
-												stroke: "rgba(255,255,255,0.14)",
-												strokeWidth: "1.5"
-											}), face.scrambled.map((scrambledHex, idx) => {
-												const col = idx % 3;
-												const row = Math.floor(idx / 3);
-												const x = 10 + col * 35;
-												const y = 10 + row * 35;
-												const isCenter = idx === 4;
-												const activeColor = isSolved ? face.accentHex : scrambledHex;
-												const delayMs = isSolved ? idx * 24 : (8 - idx) * 18;
-												return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
-													/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
-														x,
-														y,
-														width: "30",
-														height: "30",
-														rx: "5.5",
-														fill: activeColor,
-														className: "cube-face",
-														style: { transitionDelay: `${delayMs}ms` }
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
-														x: x + 3.5,
-														y: y + 2.5,
-														width: "23",
-														height: "3",
-														rx: "1.5",
-														fill: "rgba(255,255,255,0.32)"
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
-														x: x + 2.5,
-														y: y + 25.5,
-														width: "25",
-														height: "2.5",
-														rx: "1.25",
-														fill: "rgba(0,0,0,0.2)"
-													}),
-													isCenter && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
-														x: x + 15,
-														y: y + 15.5,
-														textAnchor: "middle",
-														dominantBaseline: "central",
-														fill: "#FFFFFF",
-														fontFamily: "'JetBrains Mono', ui-monospace, monospace",
-														fontSize: "12",
-														fontWeight: "700",
-														children: face.notation
+								className: "lg:col-span-6 space-y-5 min-w-0",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: "dw-eyebrow",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "w-2.5 h-2.5 rounded-full bg-[#E84D24] inline-block shrink-0",
+												"aria-hidden": "true"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Identidad Digital · Eivissa, Ibiza · Web, Vídeo e IA" })
+										]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("h1", {
+										className: "font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#142038] text-balance leading-[1.12]",
+										children: [
+											"Gestionamos, ordenamos y modernizamos tu ",
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "dw-italic-coral dw-wave-underline",
+												children: "Identidad Digital"
+											}),
+											"."
+										]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: "text-base sm:text-lg text-[#42506B] leading-relaxed text-pretty",
+										children: [
+											"Añadimos ",
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-semibold text-[#142038] eibz-underline",
+												children: "Coherencia"
+											}),
+											" y ",
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-semibold text-[#142038] eibz-underline",
+												children: "Control"
+											}),
+											" sobre lo que transmites para que generes ",
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-semibold text-[#142038]",
+												children: "Confianza"
+											}),
+											" y tu ",
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-semibold text-[#142038]",
+												children: "Reputación"
+											}),
+											" se dispare."
+										]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: "text-base sm:text-lg text-[#142038] leading-relaxed text-pretty pt-3 border-t border-[#142038]/15",
+										children: [
+											"La primera impresión ya no es en el mundo real, es digital. Tu ",
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-semibold text-[#28466E]",
+												children: "Yo Digital"
+											}),
+											" sirve de presentación de tu ",
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-semibold text-[#28466E]",
+												children: "Yo Real"
+											}),
+											"."
+										]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex flex-wrap items-center gap-4 pt-2",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+												href: PAGE_ROUTES.contacto,
+												className: "dw-btn-primary",
+												children: [
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Solicitar diagnóstico" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, {
+														className: "w-4 h-4",
+														"aria-hidden": "true"
 													})
-												] }, idx);
-											})]
+												]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("a", {
+												href: PAGE_ROUTES.metodo,
+												className: "inline-flex items-center gap-1.5 text-sm font-bold text-[#142038] underline decoration-[#E84D24] decoration-2 underline-offset-4 hover:text-[#E84D24] transition-colors",
+												children: "Ver nuestro método →"
+											})
+										]
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "lg:col-span-6 min-w-0 relative",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "dw-browser-frame",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "dw-browser-bar",
+												children: [
+													/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+														className: "dw-browser-dots",
+														"aria-hidden": "true",
+														children: [
+															/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { backgroundColor: "#E52534" } }),
+															/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { backgroundColor: "#FFC82C" } }),
+															/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { backgroundColor: "#38A852" } })
+														]
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+														className: "font-mono text-[11px] font-semibold text-[#142038]/80",
+														children: "www.e-ibz.com"
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+														className: "w-2 h-2 rounded-full bg-[#33C2BA]",
+														"aria-hidden": "true"
+													})
+												]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("picture", {
+												className: "block bg-white",
+												children: [
+													/* @__PURE__ */ import_jsx_runtime.jsx("source", {
+														srcSet: "/especialidades-identidad-digital.webp?v=2",
+														type: "image/webp"
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("img", {
+														src: "/especialidades-identidad-digital.jpg?v=2",
+														alt: "e-ibz Identidad Digital: Constancia, Qué, Cómo y Cuándo — Textos en la diana, Redes sociales que brillan, Imagen, voz y valor, e IA en tu negocio",
+														width: 1024,
+														height: 576,
+														decoding: "async",
+														fetchPriority: "high",
+														className: "w-full h-auto block"
+													})
+												]
+											})
+										]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "hidden sm:inline-flex dw-pill-badge absolute -bottom-3 right-4",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "w-2 h-2 rounded-full bg-[#33C2BA]",
+												"aria-hidden": "true"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Eivissa · Ibiza" })
+										]
+									})
+								]
+							})
+						]
+					})
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "dw-trust-bar py-4",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "max-w-7xl mx-auto px-5 sm:px-8 flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-[#142038]",
+					children: HERO_FACES.map((face) => /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+						href: buildPageHref("servicios", { servicio: face.key }),
+						className: "inline-flex items-center gap-2 hover:text-[#E84D24] transition-colors",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "w-2.5 h-2.5 rounded-full border border-[#142038] shrink-0",
+								style: { backgroundColor: face.accentHex },
+								"aria-hidden": "true"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: face.label })
+						]
+					}, face.key))
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("section", {
+				className: "py-14 sm:py-20 bg-[#FAF5EC]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "max-w-7xl mx-auto px-5 sm:px-8 space-y-12",
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "max-w-5xl mx-auto text-center space-y-6",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
+								className: "max-w-4xl mx-auto font-display text-[clamp(2rem,3.8vw,3.35rem)] leading-[1.12] tracking-[-0.02em] font-bold text-[#142038] text-balance",
+								children: [
+									"Tu Página Web ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[#E84D24]",
+										children: "+"
+									}),
+									" tus Redes Sociales",
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[#38A852]",
+										children: "+"
+									}),
+									" tu Forma de Comunicar",
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[#F27D24]",
+										children: "="
+									}),
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "dw-italic-coral dw-wave-underline",
+										children: "tu Identidad Digital"
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "space-y-4 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed text-[#42506B] text-pretty",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+										className: "text-[#142038] font-semibold",
+										children: "50 milisegundos."
+									}),
+									" Menos de lo que tardas en parpadear. Ese es el tiempo que necesita un visitante para juzgar tu web: si proyectas una imagen profesional, activas su",
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+										className: "text-[#142038] font-semibold",
+										children: "«modo confianza»"
+									}),
+									", tus ideas ganan credibilidad y tu proyecto convence."
+								] }), /* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
+									"Si, por el contrario, el diseño parece descuidado, salta el",
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+										className: "text-[#142038] font-semibold",
+										children: "«modo alarma»"
+									}),
+									" y aparecen las dudas. Aunque tu producto o servicio sea excelente, una mala presentación hace que lo bueno sea percibido como mediocre."
+								] })]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("figure", {
+								className: "max-w-3xl mx-auto dw-browser-frame text-left",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "dw-browser-bar",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "dw-browser-dots",
+												"aria-hidden": "true",
+												children: [
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { backgroundColor: "#E52534" } }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { backgroundColor: "#FFC82C" } }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { backgroundColor: "#38A852" } })
+												]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-mono text-xs font-semibold text-[#142038]",
+												children: "VÍDEO EXPLICATIVO · E-IBZ"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "w-2 h-2 rounded-full bg-[#E84D24]",
+												"aria-hidden": "true"
+											})
+										]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "aspect-video bg-[#142038]",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(EibzVideoPlayer, {
+											id: "hero-inline-video",
+											src: LIVE_VIDEOS.explicativo,
+											poster: LIVE_POSTERS.explicativo,
+											label: "Reproducir vídeo explicativo de e-ibz"
 										})
-									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "p-4 sm:p-4.5 flex-1 flex flex-col justify-between gap-2.5 bg-white",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "space-y-0.5",
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("figcaption", {
+										className: "px-5 py-3.5 bg-white border-t-[1.5px] border-[#142038] flex flex-wrap items-center justify-between gap-2",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-mono text-xs font-semibold text-[#142038]",
+												children: "e-ibz.com"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "text-sm text-[#42506B]",
+												children: "Descubre cómo ordenamos tu web, redes y oratoria paso a paso."
+											})
+										]
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "max-w-3xl mx-auto dw-card-peach p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 text-left",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "px-5 py-3 rounded-xl bg-white border-[1.5px] border-[#142038] shadow-[3px_3px_0_#E84D24] font-display text-4xl sm:text-5xl font-bold text-[#142038] tabular-nums shrink-0",
+									children: "75%"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "font-display text-xl sm:text-2xl font-bold text-[#142038] leading-snug text-balance",
+									children: [
+										"Alrededor del",
+										" ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "dw-italic-coral dw-wave-underline",
+											children: "75% de los consumidores"
+										}),
+										" ",
+										"juzgan la credibilidad de una empresa únicamente basándose en el diseño de su sitio web."
+									]
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "font-display text-lg sm:text-2xl font-bold tracking-tight pt-2",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[#E84D24]",
+										children: "COHERENCIA,"
+									}),
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[#28466E]",
+										children: "PROFESIONALIDAD"
+									}),
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[#142038]",
+										children: "Y"
+									}),
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[#217A36]",
+										children: "DISEÑO."
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 pt-3 text-left",
+								"data-testid": "hero-rubik-faces",
+								children: HERO_FACES.map((face) => {
+									const isSolved = hoveredFace === face.key;
+									return /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+										href: buildPageHref("servicios", { servicio: face.key }),
+										onClick: () => onSelectService?.(face.key),
+										onMouseEnter: () => setHoveredFace(face.key),
+										onMouseLeave: () => setHoveredFace((prev) => prev === face.key ? null : prev),
+										onFocus: () => setHoveredFace(face.key),
+										onBlur: () => setHoveredFace((prev) => prev === face.key ? null : prev),
+										"data-testid": `rubik-face-${face.key}`,
+										"data-solved": isSolved ? "true" : "false",
+										className: "group relative bg-white rounded-2xl border-[1.5px] border-[#142038] shadow-[4px_4px_0_#142038] hover:shadow-[6px_6px_0_#142038] hover:-translate-y-1 active:translate-y-0 transition-all duration-200 overflow-hidden flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E84D24]",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex items-center justify-between gap-2",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "font-display text-base sm:text-lg font-bold text-[#141A26] group-hover:text-[#28466E] transition-colors",
-												children: face.label
-											}), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, {
-												className: "w-4 h-4 text-slate-400 group-hover:text-[#141A26] group-hover:translate-x-0.5 transition-all shrink-0",
+											className: "bg-[#142038] p-3.5 sm:p-4 flex flex-col gap-3",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "flex items-center justify-between gap-2",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "font-mono text-[11px] font-semibold tracking-wider text-slate-300 uppercase",
+													children: face.code
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "font-mono text-[10px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded-[4px] transition-colors duration-200",
+													style: {
+														backgroundColor: isSolved ? face.accentHex : "rgba(255, 255, 255, 0.1)",
+														color: "#FFFFFF"
+													},
+													children: isSolved ? "RESUELTA" : `GIRO ${face.notation}`
+												})]
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "w-full max-w-[136px] mx-auto",
+												"aria-hidden": "true",
+												children: /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+													viewBox: "0 0 120 120",
+													className: "w-full h-auto block",
+													role: "presentation",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+														x: "2",
+														y: "2",
+														width: "116",
+														height: "116",
+														rx: "14",
+														fill: "#0B0F17",
+														stroke: "rgba(255,255,255,0.14)",
+														strokeWidth: "1.5"
+													}), face.scrambled.map((scrambledHex, idx) => {
+														const col = idx % 3;
+														const row = Math.floor(idx / 3);
+														const x = 10 + col * 35;
+														const y = 10 + row * 35;
+														const isCenter = idx === 4;
+														const activeColor = isSolved ? face.accentHex : scrambledHex;
+														const delayMs = isSolved ? idx * 24 : (8 - idx) * 18;
+														return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+															/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+																x,
+																y,
+																width: "30",
+																height: "30",
+																rx: "5.5",
+																fill: activeColor,
+																className: "cube-face",
+																style: { transitionDelay: `${delayMs}ms` }
+															}),
+															/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+																x: x + 3.5,
+																y: y + 2.5,
+																width: "23",
+																height: "3",
+																rx: "1.5",
+																fill: "rgba(255,255,255,0.32)"
+															}),
+															/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+																x: x + 2.5,
+																y: y + 25.5,
+																width: "25",
+																height: "2.5",
+																rx: "1.25",
+																fill: "rgba(0,0,0,0.2)"
+															}),
+															isCenter && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+																x: x + 15,
+																y: y + 15.5,
+																textAnchor: "middle",
+																dominantBaseline: "central",
+																fill: "#FFFFFF",
+																fontFamily: "'JetBrains Mono', ui-monospace, monospace",
+																fontSize: "12",
+																fontWeight: "700",
+																children: face.notation
+															})
+														] }, idx);
+													})]
+												})
+											})]
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "p-4 sm:p-4.5 flex-1 flex flex-col justify-between gap-2.5 bg-white",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "space-y-0.5",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "flex items-center justify-between gap-2",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+														className: "font-display text-base sm:text-lg font-bold text-[#142038] group-hover:text-[#E84D24] transition-colors",
+														children: face.label
+													}), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, {
+														className: "w-4 h-4 text-[#142038] group-hover:text-[#E84D24] group-hover:translate-x-0.5 transition-all shrink-0",
+														"aria-hidden": "true"
+													})]
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+													className: "text-xs text-[#42506B] leading-snug",
+													children: face.tagline
+												})]
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "h-1 w-full rounded-full transition-opacity duration-200",
+												style: {
+													backgroundColor: face.accentHex,
+													opacity: isSolved ? 1 : .8
+												},
 												"aria-hidden": "true"
 											})]
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "text-xs text-[#475266] leading-snug",
-											children: face.tagline
 										})]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "h-1 w-full rounded-full transition-opacity duration-200",
-										style: {
-											backgroundColor: face.accentHex,
-											opacity: isSolved ? 1 : .72
-										},
-										"aria-hidden": "true"
-									})]
-								})]
-							}, face.key);
-						})
+									}, face.key);
+								})
+							})
+						]
 					})
-				]
-			})]
-		})
+				})
+			})
+		]
 	});
 }
 // src/components/ServicesSection.tsx
@@ -13830,19 +13969,11 @@ function ServiceSpotlightMedia({ service }) {
 		className: "h-full min-h-[260px] rounded-xl overflow-hidden border border-slate-200 bg-[#141A26] flex flex-col",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "flex-1 min-h-[220px]",
-			children: /* @__PURE__ */ import_jsx_runtime.jsxs("video", {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(EibzVideoPlayer, {
 				src: service.videoUrl,
 				poster: service.posterUrl,
-				width: 1280,
-				height: 720,
-				controls: true,
-				playsInline: true,
-				preload: "none",
-				className: "w-full h-full object-cover",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsx("source", {
-					src: service.videoUrl,
-					type: "video/mp4"
-				}), "Tu navegador no soporta la reproducción de vídeo HTML5."]
+				lazy: false,
+				label: `Reproducir vídeo de ${service.shortLabel}`
 			}, service.videoUrl)
 		}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "px-4 py-3 bg-[#141A26] border-t border-white/10 flex items-center justify-between gap-2 text-xs text-slate-300",
@@ -13940,37 +14071,138 @@ function ServiceSpotlightMedia({ service }) {
 		]
 	});
 }
+var SERVICE_HERO_VISUALS = {
+	oratoria: {
+		webp: "/especialidades-oratoria.webp",
+		jpg: "/especialidades-oratoria.jpg",
+		alt: "Oratoria y Vídeo en e-ibz: el vídeo manda, voz persuasiva, presencia y ritmo, y conexión real",
+		eyebrow: "Especialidad 01",
+		eyebrowSub: "Oratoria y Vídeo · Ibiza",
+		prefix: "El ",
+		highlight: "Vídeo manda",
+		suffix: " en internet: luces, cámara y… ¡acción!",
+		subtitle: "Un buen orador no solo habla correctamente: conecta con la audiencia y sus ideas generan impacto. Te ayudamos en Ibiza a enfrentarte a la cámara y que tu puesta en escena y tu voz sean persuasivas."
+	},
+	redes: {
+		webp: "/especialidades-redes.webp",
+		jpg: "/especialidades-redes.jpg",
+		alt: "Tus Redes Sociales en e-ibz: estrategia, constancia, impacto, calendario editorial, vídeo que engancha, comunidad real y resultados medibles",
+		eyebrow: "Especialidad 02",
+		eyebrowSub: "Redes Sociales · Estrategia y Constancia",
+		prefix: "Tus ",
+		highlight: "Redes Sociales",
+		suffix: " son tu escaparate iluminado 24 horas al día.",
+		subtitle: "Si lo decoras correctamente y lo mantienes ordenado hará que tu empresa brille. Ordenamos tu calendario, tus vídeos y tu tono de marca para proyectar profesionalidad real."
+	},
+	redaccion: {
+		webp: "/especialidades-textos.webp",
+		jpg: "/especialidades-textos.jpg",
+		alt: "Textos y Redacción en e-ibz: claridad, precisión, escaneo, titulares con gancho, lectura rápida, palabras exactas y autoridad web",
+		eyebrow: "Especialidad 03",
+		eyebrowSub: "Textos y Redacción · Precisión Web",
+		prefix: "En las pantallas los textos no se leen, ",
+		highlight: "se Escanean",
+		suffix: ". Escribe claro, corto y ve al grano.",
+		subtitle: "Quien entra a tu web solo ve títulos y portadas. Escribimos mensajes claros y directos que frenan la mirada, explican tu valor en segundos y generan confianza inmediata."
+	},
+	ia: {
+		webp: "/especialidades-identidad-digital.webp?v=2",
+		jpg: "/especialidades-identidad-digital.jpg?v=2",
+		alt: "Consultoría en IA e Identidad Digital en e-ibz: constancia, estrategia e inteligencia artificial aplicada a tu negocio",
+		eyebrow: "Especialidad 04",
+		eyebrowSub: "Consultoría en IA · Flujos Reales",
+		prefix: "Introduce la ",
+		highlight: "Inteligencia Artificial",
+		suffix: " en tu negocio con criterio y control.",
+		subtitle: "Automatizamos tareas repetitivas y diseñamos flujos prácticos a medida para que tu equipo gane horas cada semana sin perder tu voz ni tu identidad."
+	}
+};
+var CUBE_3D_FACES = [
+	{ cls: "eibz-cube-f", colors: ["#E52534", "#FFC82C", "#3674B5", "#38A852", "#E52534", "#F27D24", "#FFC82C", "#3674B5", "#38A852"] },
+	{ cls: "eibz-cube-b", colors: ["#F27D24", "#38A852", "#FFC82C", "#3674B5", "#F27D24", "#E52534", "#38A852", "#FFC82C", "#3674B5"] },
+	{ cls: "eibz-cube-r", colors: ["#3674B5", "#38A852", "#E52534", "#FFC82C", "#3674B5", "#38A852", "#F27D24", "#E52534", "#FFC82C"] },
+	{ cls: "eibz-cube-l", colors: ["#38A852", "#E52534", "#F27D24", "#3674B5", "#38A852", "#FFC82C", "#E52534", "#3674B5", "#F27D24"] },
+	{ cls: "eibz-cube-t", colors: ["#FFC82C", "#3674B5", "#38A852", "#E52534", "#FFC82C", "#F27D24", "#3674B5", "#38A852", "#E52534"] },
+	{ cls: "eibz-cube-d", colors: ["#FFFFFF", "#FFC82C", "#3674B5", "#38A852", "#FFFFFF", "#E52534", "#F27D24", "#3674B5", "#FFC82C"] }
+];
+function EibzFloatingCube3D() {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "eibz-cube-float",
+		"aria-hidden": "true",
+		children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "eibz-cube-3d",
+			children: CUBE_3D_FACES.map((face) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: `eibz-cube-face ${face.cls}`,
+				children: face.colors.map((hex, i) => /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					style: { backgroundColor: hex }
+				}, i))
+			}, face.cls))
+		})
+	});
+}
 function ServicesSection({ activeService, onSelectService, onRequestArea }) {
 	const current = SERVICES.find((s) => s.key === activeService) ?? SERVICES[0];
+	const heroVisual = SERVICE_HERO_VISUALS[current.key] ?? SERVICE_HERO_VISUALS.oratoria;
 	return /* @__PURE__ */ import_jsx_runtime.jsx("section", {
 		id: "servicios",
-		className: "py-14 lg:py-20 bg-white border-b border-slate-200/90",
+		className: "py-14 lg:py-20 dw-hero-bg border-b-[1.5px] border-[#142038]",
 		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "max-w-7xl mx-auto px-5 sm:px-8 space-y-12",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "grid lg:grid-cols-12 gap-8 lg:gap-10 items-center",
 					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "lg:col-span-6 min-w-0",
-							children: /* @__PURE__ */ import_jsx_runtime.jsxs("picture", {
-								className: "block rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm bg-[#F8F9FB]",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("source", {
-										srcSet: "/especialidades-identidad-digital.webp",
-										type: "image/webp"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("img", {
-										src: "/especialidades-identidad-digital.jpg",
-										alt: "e-ibz Identidad Digital: textos en la diana, redes sociales que brillan, imagen, voz y valor, e IA en tu negocio",
-										width: 1024,
-										height: 576,
-										decoding: "async",
-										fetchPriority: "high",
-										className: "w-full h-auto block"
-									})
-								]
-							})
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "lg:col-span-6 min-w-0 relative",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "dw-browser-frame",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "dw-browser-bar",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "dw-browser-dots",
+													"aria-hidden": "true",
+													children: [
+														/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { backgroundColor: "#E52534" } }),
+														/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { backgroundColor: "#FFC82C" } }),
+														/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { backgroundColor: "#38A852" } })
+													]
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "font-mono text-[11px] font-semibold text-[#142038]/80",
+													children: `e-ibz.com · ${current.shortLabel}`
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "w-2 h-2 rounded-full",
+													style: { backgroundColor: current.accentHex },
+													"aria-hidden": "true"
+												})
+											]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("picture", {
+											className: "block bg-white",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsx("source", {
+													srcSet: heroVisual.webp,
+													type: "image/webp"
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("img", {
+													src: heroVisual.jpg,
+													alt: heroVisual.alt,
+													width: 1024,
+													height: 576,
+													decoding: "async",
+													fetchPriority: "high",
+													className: "w-full h-auto block"
+												})
+											]
+										}, current.key)
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(EibzFloatingCube3D, {})
+							]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "lg:col-span-6 space-y-4 min-w-0",
@@ -13980,29 +14212,29 @@ function ServicesSection({ activeService, onSelectService, onRequestArea }) {
 									children: [
 										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 											className: "font-semibold text-[#28466E]",
-											children: "Especialidades"
+											children: heroVisual.eyebrow
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 											"aria-hidden": "true",
 											children: "·"
 										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Cuatro caras de una misma estrategia" })
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: heroVisual.eyebrowSub })
 									]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("h1", {
 									className: "font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141A26] text-balance leading-[1.22]",
 									children: [
+										heroVisual.prefix,
 										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 											className: "bg-[#FFC82C] text-[#141A26] px-2.5 py-0.5 rounded-lg box-decoration-clone",
-											children: "Tu Identidad Digital"
+											children: heroVisual.highlight
 										}),
-										" ",
-										"no se crea por arte de magia de un día para otro: exige constancia y tener claro qué hacer, cómo hacerlo y cuándo hacerlo."
+										heroVisual.suffix
 									]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 									className: "text-base sm:text-lg text-[#475266] leading-relaxed text-pretty",
-									children: "En e-ibz te ayudamos a que tus textos den en la diana, que tus redes sociales brillen, que tu imagen y tu voz aporten valor a tu empresa y te ayudamos a introducir la IA en tu negocio."
+									children: heroVisual.subtitle
 								})
 							]
 						})
@@ -14064,8 +14296,15 @@ function ServicesSection({ activeService, onSelectService, onRequestArea }) {
 										]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-										className: "font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#141A26] text-balance",
-										children: current.title
+										className: "font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#141A26] text-balance leading-[1.22]",
+										children: current.titleHighlight && current.title.includes(current.titleHighlight) ? [
+											current.title.slice(0, current.title.indexOf(current.titleHighlight)),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "bg-[#FFC82C] text-[#141A26] px-2.5 py-0.5 rounded-lg box-decoration-clone",
+												children: current.titleHighlight
+											}, "hl"),
+											current.title.slice(current.title.indexOf(current.titleHighlight) + current.titleHighlight.length)
+										] : current.title
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 										className: "text-base text-[#475266] leading-relaxed",
@@ -14147,20 +14386,10 @@ function ServicesSection({ activeService, onSelectService, onRequestArea }) {
 							className: "rounded-xl border border-slate-200 bg-[#F8F9FB] overflow-hidden flex flex-col",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "aspect-video bg-[#141A26]",
-								children: /* @__PURE__ */ import_jsx_runtime.jsx("video", {
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(EibzVideoPlayer, {
 									src: LIVE_VIDEOS.oratoria,
 									poster: LIVE_POSTERS.oratoria,
-									width: 1280,
-									height: 720,
-									loading: "lazy",
-									controls: true,
-									playsInline: true,
-									preload: "none",
-									className: "w-full h-full object-cover",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx("source", {
-										src: LIVE_VIDEOS.oratoria,
-										type: "video/mp4"
-									})
+									label: "Reproducir vídeo de Oratoria"
 								})
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("figcaption", {
 								className: "p-4 flex items-center justify-between gap-2 text-sm font-semibold text-[#141A26]",
@@ -14174,20 +14403,10 @@ function ServicesSection({ activeService, onSelectService, onRequestArea }) {
 							className: "rounded-xl border border-slate-200 bg-[#F8F9FB] overflow-hidden flex flex-col",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "aspect-video bg-[#141A26]",
-								children: /* @__PURE__ */ import_jsx_runtime.jsx("video", {
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(EibzVideoPlayer, {
 									src: LIVE_VIDEOS.redes,
 									poster: LIVE_POSTERS.redes,
-									width: 1280,
-									height: 720,
-									loading: "lazy",
-									controls: true,
-									playsInline: true,
-									preload: "none",
-									className: "w-full h-full object-cover",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx("source", {
-										src: LIVE_VIDEOS.redes,
-										type: "video/mp4"
-									})
+									label: "Reproducir vídeo de Redes Sociales"
 								})
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("figcaption", {
 								className: "p-4 flex items-center justify-between gap-2 text-sm font-semibold text-[#141A26]",
@@ -14201,24 +14420,14 @@ function ServicesSection({ activeService, onSelectService, onRequestArea }) {
 							className: "rounded-xl border border-slate-200 bg-[#F8F9FB] overflow-hidden flex flex-col",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "aspect-video bg-[#141A26]",
-								children: /* @__PURE__ */ import_jsx_runtime.jsx("video", {
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(EibzVideoPlayer, {
 									src: LIVE_VIDEOS.textos,
 									poster: LIVE_POSTERS.textos,
-									width: 1280,
-									height: 720,
-									loading: "lazy",
-									controls: true,
-									playsInline: true,
-									preload: "none",
-									className: "w-full h-full object-cover",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx("source", {
-										src: LIVE_VIDEOS.textos,
-										type: "video/mp4"
-									})
+									label: "Reproducir vídeo de Textos y Redacción"
 								})
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("figcaption", {
 								className: "p-4 flex items-center justify-between gap-2 text-sm font-semibold text-[#141A26]",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "03 · Copywriting y claridad verbal" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "03 · Textos claros y escaneables" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "w-2.5 h-2.5 rounded-[2px] bg-[#3674B5] shrink-0",
 									"aria-hidden": "true"
 								})]
@@ -14343,7 +14552,7 @@ function MethodSection() {
 							className: "font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance",
 							children: ["El Método: ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "text-[#FFC82C]",
-								children: "La Lógica e-IBZ"
+								children: "La Lógica e-ibz"
 							})]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
@@ -14356,7 +14565,7 @@ function MethodSection() {
 									target: "_blank",
 									rel: "noopener noreferrer",
 									className: "text-[#FFC82C] font-semibold underline underline-offset-4 hover:text-white transition-colors",
-									children: "www.e-ibz.com"
+									children: "e-ibz"
 								}),
 								" ",
 								"ordenamos tu comunicación paso a paso para que cada pieza encaje sin deshacer lo que ya funciona."
@@ -14365,7 +14574,7 @@ function MethodSection() {
 						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "space-y-3 pt-2",
 							role: "tablist",
-							"aria-label": "Fases de La Lógica e-IBZ",
+							"aria-label": "Fases de La Lógica e-ibz",
 							children: METHOD_PHASES.map((item) => {
 								const isActive = item.phase === phase;
 								return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -14518,7 +14727,7 @@ function GuideSection({ onRequestArea }) {
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsx("section", {
 		id: "guia-paso-a-paso",
-		className: "py-20 lg:py-28 bg-white border-b border-slate-200/90",
+		className: "py-20 lg:py-28 bg-[#FAF5EC] border-b-[1.5px] border-[#142038]",
 		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "max-w-7xl mx-auto px-5 sm:px-8 space-y-10",
 			children: [
@@ -15187,7 +15396,7 @@ function InteractiveLabSection() {
 function CaseStudiesSection() {
 	return /* @__PURE__ */ import_jsx_runtime.jsx("section", {
 		id: "casos",
-		className: "py-20 lg:py-28 bg-white border-b border-slate-200/90",
+		className: "py-20 lg:py-28 dw-hero-bg border-b-[1.5px] border-[#142038]",
 		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "max-w-7xl mx-auto px-5 sm:px-8 space-y-12",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -15325,6 +15534,30 @@ function AboutSection() {
 		})
 	});
 }
+var WHATSAPP_DISPLAY = "+34 654 28 26 51";
+var WHATSAPP_URL = "https://wa.me/34654282651?text=Hola%20Juanmi%2C%20quiero%20solicitar%20un%20diagn%C3%B3stico%20para%20mi%20proyecto%20en%20Ibiza.";
+function WhatsAppIcon({ className = "w-4 h-4" }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("svg", {
+		viewBox: "0 0 24 24",
+		fill: "currentColor",
+		className,
+		"aria-hidden": "true",
+		children: /* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.46-8.42ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.63-.24-.37a9.84 9.84 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.89 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" })
+	});
+}
+function WhatsAppFloat() {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+		href: WHATSAPP_URL,
+		target: "_blank",
+		rel: "noopener noreferrer",
+		"aria-label": `Escribir por WhatsApp a e-ibz (${WHATSAPP_DISPLAY})`,
+		className: "eibz-wa-float",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx(WhatsAppIcon, { className: "w-5 h-5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+			className: "eibz-wa-float-label",
+			children: "WhatsApp"
+		})]
+	});
+}
 function ContactSection({ selectedArea, standalone = false }) {
 	const [values, setValues] = import_react.useState({
 		nombre: "",
@@ -15399,7 +15632,7 @@ function ContactSection({ selectedArea, standalone = false }) {
 			}
 		} catch {}
 		try {
-			const response = await fetch("https://formsubmit.co/ajax/jmprats@gmail.com", {
+			const response = await fetch("https://formsubmit.co/ajax/idigital@e-ibz.com", {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
@@ -15440,7 +15673,7 @@ function ContactSection({ selectedArea, standalone = false }) {
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsx("section", {
 		id: "contacto",
-		className: standalone ? "py-14 lg:py-20 bg-white" : "py-20 lg:py-28 bg-white",
+		className: standalone ? "py-14 lg:py-20 dw-hero-bg" : "py-20 lg:py-28 dw-hero-bg",
 		children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "max-w-7xl mx-auto px-5 sm:px-8",
 			children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -15501,9 +15734,24 @@ function ContactSection({ selectedArea, standalone = false }) {
 										"aria-hidden": "true"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Correo electrónico" })]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("a", {
-									href: "mailto:jmprats@gmail.com",
+									href: "mailto:idigital@e-ibz.com",
 									className: "text-sm font-semibold text-[#141A26] hover:text-[#28466E] transition-colors",
-									children: "jmprats@gmail.com"
+									children: "idigital@e-ibz.com"
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "py-4 flex items-center justify-between gap-4",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "flex items-center gap-2.5 text-sm text-[#475266]",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(WhatsAppIcon, {
+										className: "w-4 h-4 text-[#217A36]"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "WhatsApp" })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("a", {
+									href: WHATSAPP_URL,
+									target: "_blank",
+									rel: "noopener noreferrer",
+									className: "text-sm font-semibold text-[#141A26] hover:text-[#217A36] transition-colors",
+									children: WHATSAPP_DISPLAY
 								})]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -15520,6 +15768,53 @@ function ContactSection({ selectedArea, standalone = false }) {
 								})]
 							})
 						]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("figure", {
+						className: "dw-browser-frame bg-[#142038]",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "dw-browser-bar",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "dw-browser-dots",
+										"aria-hidden": "true",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { backgroundColor: "#E52534" } }),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { backgroundColor: "#FFC82C" } }),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { backgroundColor: "#38A852" } })
+										]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "font-mono text-[11px] font-semibold text-[#142038]",
+										children: "Sesión de diagnóstico · e-ibz"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "w-2 h-2 rounded-full bg-[#33C2BA]",
+										"aria-hidden": "true"
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "aspect-video bg-[#142038]",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(EibzVideoPlayer, {
+									src: LIVE_VIDEOS.diagnostico,
+									poster: LIVE_POSTERS.diagnostico,
+									label: "Reproducir vídeo de Sesión de Diagnóstico"
+								})
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("figcaption", {
+								className: "px-4 py-3 bg-[#FBE8D6] border-t-[1.5px] border-[#142038] flex items-center justify-between gap-2 text-xs font-semibold text-[#142038]",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[#141A26]",
+										children: "Sesión de diagnóstico e-ibz · 20 s"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "font-mono text-[#28466E]",
+										children: "Constancia · Claridad · Control"
+									})
+								]
+							})
+						]
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "lg:col-span-7",
@@ -15528,7 +15823,7 @@ function ContactSection({ selectedArea, standalone = false }) {
 						method: "POST",
 						onSubmit: handleSubmit,
 						noValidate: true,
-						className: "rounded-2xl border border-slate-200 bg-[#F8F9FB] p-6 sm:p-9 space-y-5",
+						className: "dw-card bg-white p-6 sm:p-9 space-y-5",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "sr-only",
@@ -15700,11 +15995,18 @@ function ContactSection({ selectedArea, standalone = false }) {
 							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "submit",
 								disabled: status.type === "submitting",
-								className: "w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-lg bg-[#28466E] text-white text-sm font-semibold hover:bg-[#1E3656] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer",
+								className: "dw-btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: status.type === "submitting" ? "Enviando consulta..." : "Solicitar consultoría" }), /* @__PURE__ */ import_jsx_runtime.jsx(Send, {
 									className: "w-4 h-4",
 									"aria-hidden": "true"
 								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+								href: WHATSAPP_URL,
+								target: "_blank",
+								rel: "noopener noreferrer",
+								className: "eibz-wa-btn w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-lg text-sm font-semibold transition-colors cursor-pointer",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(WhatsAppIcon, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: `Escribir por WhatsApp (${WHATSAPP_DISPLAY})` })]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 								className: "text-xs text-[#475266] leading-relaxed",
@@ -15733,7 +16035,7 @@ function ContactSection({ selectedArea, standalone = false }) {
 									/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: status.submittedArea }),
 									" se ha enviado correctamente a",
 									" ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "jmprats@gmail.com" }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "idigital@e-ibz.com" }),
 									"."
 								] })]
 							}),
@@ -15762,7 +16064,7 @@ function ContactSection({ selectedArea, standalone = false }) {
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Mail, {
 										className: "w-3.5 h-3.5",
 										"aria-hidden": "true"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Abrir correo directo a jmprats@gmail.com" })]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Abrir correo directo a idigital@e-ibz.com" })]
 								})]
 							})
 						]
@@ -15775,14 +16077,14 @@ function ContactSection({ selectedArea, standalone = false }) {
 // src/components/Footer.tsx
 function Footer() {
 	return /* @__PURE__ */ import_jsx_runtime.jsx("footer", {
-		className: "bg-[#111622] text-slate-300 border-t border-slate-800",
+		className: "bg-[#FBE8D6] text-[#142038] border-t-[1.5px] border-[#142038]",
 		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "max-w-7xl mx-auto px-5 sm:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 					href: PAGE_ROUTES.inicio,
 					"aria-label": "Volver al inicio de e-ibz",
-					className: "bg-white rounded-xl px-5 py-3 border border-slate-200/80 max-w-full hover:opacity-95 transition-opacity",
+					className: "bg-white rounded-2xl px-5 py-3 border-[1.5px] border-[#142038] shadow-[3px_3px_0_#142038] max-w-full hover:opacity-95 transition-opacity",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(EibzLogoSvg, {
 						animated: false,
 						className: "h-12 sm:h-14 w-auto max-w-full"
@@ -15790,72 +16092,72 @@ function Footer() {
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("nav", {
 					"aria-label": "Navegación de pie de página",
-					className: "flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-400",
+					className: "flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-[#142038]",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 							href: PAGE_ROUTES.inicio,
-							className: "hover:text-white transition-colors",
+							className: "hover:text-[#E84D24] transition-colors",
 							children: "Inicio"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 							href: PAGE_ROUTES.servicios,
-							className: "hover:text-white transition-colors",
+							className: "hover:text-[#E84D24] transition-colors",
 							children: "Servicios"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 							href: PAGE_ROUTES.metodo,
-							className: "hover:text-white transition-colors",
+							className: "hover:text-[#E84D24] transition-colors",
 							children: "Método y Guía"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 							href: PAGE_ROUTES.laboratorio,
-							className: "hover:text-white transition-colors",
+							className: "hover:text-[#E84D24] transition-colors",
 							children: "Laboratorio"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 							href: PAGE_ROUTES.casos,
-							className: "hover:text-white transition-colors",
+							className: "hover:text-[#E84D24] transition-colors",
 							children: "Casos"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 							href: PAGE_ROUTES.contacto,
-							className: "hover:text-white transition-colors",
+							className: "hover:text-[#E84D24] transition-colors",
 							children: "Contacto"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 							href: "/aviso-legal.html",
-							className: "hover:text-white transition-colors",
+							className: "hover:text-[#E84D24] transition-colors",
 							children: "Aviso legal"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 							href: "/privacidad.html",
-							className: "hover:text-white transition-colors",
+							className: "hover:text-[#E84D24] transition-colors",
 							children: "Privacidad"
 						})
 					]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "text-center md:text-right space-y-1 text-xs text-slate-400",
+					className: "text-center md:text-right space-y-1 text-xs text-[#42506B]",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-						className: "text-sm font-medium text-white",
+						className: "text-sm font-bold text-[#142038]",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 								href: "https://www.e-ibz.com",
 								target: "_blank",
 								rel: "noopener noreferrer",
-								className: "hover:text-[#FFC82C] transition-colors",
+								className: "hover:text-[#E84D24] transition-colors",
 								children: "www.e-ibz.com"
 							}),
 							" ",
 							"· Identidad digital | Textos | Redes sociales | Oratoria"
 						]
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
-						"© 2026 e-IBZ · Eivissa, Ibiza ·",
+						"© 2026 e-ibz · Eivissa, Ibiza ·",
 						" ",
 						/* @__PURE__ */ import_jsx_runtime.jsx("a", {
-							href: "mailto:jmprats@gmail.com",
-							className: "hover:text-white underline",
-							children: "jmprats@gmail.com"
+							href: "mailto:idigital@e-ibz.com",
+							className: "font-semibold text-[#142038] hover:text-[#E84D24] underline",
+							children: "idigital@e-ibz.com"
 						})
 					] })]
 				})
@@ -15866,11 +16168,11 @@ function Footer() {
 // src/App.tsx
 function PageBottomCta({ eyebrow, title, buttonLabel }) {
 	return /* @__PURE__ */ import_jsx_runtime.jsx("section", {
-		className: "py-16 bg-white border-t border-slate-200/90",
+		className: "py-16 bg-[#FAF5EC] border-t-[1.5px] border-[#142038]",
 		children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "max-w-7xl mx-auto px-5 sm:px-8",
 			children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "rounded-2xl bg-[#141A26] text-white p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6",
+				className: "rounded-2xl bg-[#142038] text-white border-[1.5px] border-[#142038] shadow-[6px_6px_0_#E84D24] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "space-y-1.5 max-w-2xl",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -15882,100 +16184,13 @@ function PageBottomCta({ eyebrow, title, buttonLabel }) {
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
 					href: PAGE_ROUTES.contacto,
-					className: "inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#FFC82C] text-[#141A26] text-sm font-bold hover:bg-[#F5BC1A] transition-colors whitespace-nowrap shrink-0",
+					className: "dw-btn-coral whitespace-nowrap shrink-0",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: buttonLabel }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, {
 						className: "w-4 h-4",
 						"aria-hidden": "true"
 					})]
 				})]
 			})
-		})
-	});
-}
-function HomeProofSection() {
-	return /* @__PURE__ */ import_jsx_runtime.jsx("section", {
-		"aria-labelledby": "proof-heading",
-		className: "py-14 lg:py-16 bg-white border-y border-slate-200/90",
-		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "max-w-7xl mx-auto px-5 sm:px-8 space-y-10",
-			children: [
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex flex-col md:flex-row md:items-end justify-between gap-4",
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "space-y-2 max-w-2xl",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "font-mono text-xs font-semibold tracking-wider uppercase text-[#28466E]",
-									children: "Casos reales y métricas · Ibiza"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-									id: "proof-heading",
-									className: "font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#141A26] text-balance",
-									children: "Orden que se nota en resultados reales"
-								})
-							]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-							href: PAGE_ROUTES.casos,
-							className: "inline-flex items-center gap-1.5 text-sm font-bold text-[#28466E] hover:text-[#141A26] transition-colors whitespace-nowrap",
-							children: ["Ver casos completos", /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-4 h-4", "aria-hidden": "true" })]
-						})
-					]
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "grid sm:grid-cols-3 gap-4",
-					children: [
-						{ stat: "48 h", label: "Diagnóstico 360°", desc: "Hoja de ruta clara con prioridades reales desde el primer día.", accent: "#E52534" },
-						{ stat: "1 clic", label: "Arquitectura directa", desc: "Trámites y servicios clave visibles sin ruido ni banners.", accent: "#3674B5" },
-						{ stat: "Eivissa", label: "Trato presencial", desc: "Acompañamiento directo a empresas, despachos e instituciones.", accent: "#38A852" }
-					].map((m) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "rounded-xl border border-slate-200 bg-[#F8F9FB] p-5 space-y-1.5",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center justify-between",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "font-display text-2xl font-extrabold text-[#141A26]", children: m.stat }),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-2.5 h-2.5 rounded-[2px]", style: { backgroundColor: m.accent }, "aria-hidden": "true" })
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", { className: "text-sm font-bold text-[#141A26]", children: m.label }),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", { className: "text-xs text-[#475266] leading-relaxed", children: m.desc })
-						]
-					}, m.label))
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "grid md:grid-cols-2 gap-6",
-					children: CASE_STUDIES.map((cs) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-						className: "rounded-2xl border border-slate-200 bg-[#F8F9FB] p-6 flex flex-col justify-between gap-4",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-2",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "font-mono text-xs font-semibold flex items-center gap-2 text-[#475266]",
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-2 h-2 rounded-[2px]", style: { backgroundColor: cs.accentHex }, "aria-hidden": "true" }),
-											cs.sector,
-											" · ",
-											cs.discipline
-										]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("h3", { className: "font-display text-lg font-bold text-[#141A26]", children: cs.title }),
-									/* @__PURE__ */ import_jsx_runtime.jsx("p", { className: "text-sm text-[#475266] leading-relaxed", children: cs.solutionText })
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "pt-3 border-t border-slate-200/80 flex items-center justify-between gap-3 text-xs font-semibold text-[#141A26]",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: cs.outcomeMetric }),
-									/* @__PURE__ */ import_jsx_runtime.jsx("a", { href: PAGE_ROUTES.casos, className: "text-[#28466E] hover:underline shrink-0", children: "Ver caso →" })
-								]
-							})
-						]
-					}, cs.id))
-				})
-			]
 		})
 	});
 }
@@ -15992,7 +16207,7 @@ function App({ currentPage }) {
 		}
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "min-h-screen flex flex-col bg-[#F8F9FB] text-[#141A26]",
+		className: "min-h-screen flex flex-col bg-[#FAF5EC] text-[#142038]",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx(Header, {
 				currentPage,
@@ -16002,7 +16217,7 @@ function App({ currentPage }) {
 			/* @__PURE__ */ import_jsx_runtime.jsxs("main", {
 				className: "flex-1",
 				children: [
-					currentPage === "inicio" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(HeroSection, {}), /* @__PURE__ */ import_jsx_runtime.jsx(HomeProofSection, {}), /* @__PURE__ */ import_jsx_runtime.jsx(PageBottomCta, {
+					currentPage === "inicio" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(HeroSection, {}), /* @__PURE__ */ import_jsx_runtime.jsx(PageBottomCta, {
 						eyebrow: "SESIÓN DE DIAGNÓSTICO · EIVISSA",
 						title: "¿Listo para ordenar tu página web, tus redes y tu discurso?",
 						buttonLabel: "Solicitar diagnóstico"
@@ -16019,7 +16234,7 @@ function App({ currentPage }) {
 					currentPage === "laboratorio" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(InteractiveLabSection, {}), /* @__PURE__ */ import_jsx_runtime.jsx(PageBottomCta, {
 						eyebrow: "DE LA PRÁCTICA AL PROYECTO REAL",
 						title: "¿Quieres aplicar esta claridad a tu web y a tu puesta en escena?",
-						buttonLabel: "Hablar con e-IBZ"
+						buttonLabel: "Hablar con e-ibz"
 					})] }),
 					currentPage === "casos" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx(CaseStudiesSection, {}),
@@ -16036,7 +16251,8 @@ function App({ currentPage }) {
 					})
 				]
 			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx(Footer, {})
+			/* @__PURE__ */ import_jsx_runtime.jsx(Footer, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(WhatsAppFloat, {})
 		]
 	});
 }
