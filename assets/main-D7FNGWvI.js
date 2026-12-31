@@ -12785,7 +12785,7 @@ var NAV_ITEMS = [
 		id: "textos",
 		page: "servicios",
 		serviceKey: "redaccion",
-		label: "Textos",
+		label: "Página Web",
 		href: buildPageHref("servicios", { servicio: "redaccion" }),
 		accent: "#3674B5"
 	},
@@ -12804,20 +12804,6 @@ var NAV_ITEMS = [
 		label: "Oratoria",
 		href: buildPageHref("servicios", { servicio: "oratoria" }),
 		accent: "#F27D24"
-	},
-	{
-		id: "metodo",
-		page: "metodo",
-		label: "Método y Guía",
-		href: PAGE_ROUTES.metodo,
-		accent: "#FFC82C"
-	},
-	{
-		id: "laboratorio",
-		page: "laboratorio",
-		label: "Laboratorio",
-		href: PAGE_ROUTES.laboratorio,
-		accent: "#38A852"
 	},
 	{
 		id: "casos",
@@ -13444,7 +13430,7 @@ var HERO_FACES = [
 		key: "redaccion",
 		code: "Cara 02",
 		notation: "U",
-		label: "Textos",
+		label: "Página Web",
 		tagline: "Web clara que convence",
 		accentHex: CUBE_COLORS.B,
 		scrambled: [
@@ -16105,16 +16091,6 @@ function Footer() {
 							children: "Servicios"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("a", {
-							href: PAGE_ROUTES.metodo,
-							className: "hover:text-[#E84D24] transition-colors",
-							children: "Método y Guía"
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("a", {
-							href: PAGE_ROUTES.laboratorio,
-							className: "hover:text-[#E84D24] transition-colors",
-							children: "Laboratorio"
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 							href: PAGE_ROUTES.casos,
 							className: "hover:text-[#E84D24] transition-colors",
 							children: "Casos"
@@ -16149,7 +16125,7 @@ function Footer() {
 								children: "www.e-ibz.com"
 							}),
 							" ",
-							"· Identidad digital | Textos | Redes sociales | Oratoria"
+							"· Identidad digital | Página Web | Redes sociales | Oratoria"
 						]
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
 						"© 2026 e-ibz · Eivissa, Ibiza ·",
