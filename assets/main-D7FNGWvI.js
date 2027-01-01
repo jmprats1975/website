@@ -12148,7 +12148,7 @@ var PATTERN_PILLARS = [
 	},
 	{
 		id: "green",
-		label: "Redes",
+		label: "Redes Sociales y Vídeos",
 		hex: "#38A852"
 	},
 	{
@@ -13429,7 +13429,7 @@ var HERO_FACES = [
 		key: "redes",
 		code: "Cara 03",
 		notation: "R",
-		label: "Redes",
+		label: "Redes Sociales y Vídeos",
 		tagline: "Ritmo y comunidad",
 		accentHex: CUBE_COLORS.G,
 		scrambled: [
@@ -13638,28 +13638,12 @@ function HeroSection({ onSelectService }) {
 							/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
 								className: "max-w-4xl mx-auto font-display text-[clamp(2rem,3.8vw,3.35rem)] leading-[1.12] tracking-[-0.02em] font-bold text-[#142038] text-balance",
 								children: [
-									"Tu Página Web ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-[#E84D24]",
-										children: "+"
-									}),
-									" tus Redes Sociales",
-									" ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-[#38A852]",
-										children: "+"
-									}),
-									" tu Forma de Comunicar",
-									" ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-[#F27D24]",
-										children: "="
-									}),
-									" ",
+									"Página web, redes sociales y tus vídeos crean tu ",
 									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: "dw-italic-coral dw-wave-underline",
-										children: "tu Identidad Digital"
-									})
+										children: "Identidad Digital"
+									}),
+									". Es tu carta de presentación."
 								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
