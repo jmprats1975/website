@@ -13494,7 +13494,7 @@ function HeroSection({ onSelectService }) {
 												className: "font-semibold text-[#142038] eibz-underline",
 												children: "Control"
 											}),
-											" sobre lo que transmites para que generes ",
+											" sobre lo que transmites a través de tu web, de tus redes sociales y de tus vídeos para que generes ",
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: "font-semibold text-[#142038]",
 												children: "Confianza"
@@ -13635,40 +13635,177 @@ function HeroSection({ onSelectService }) {
 					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "max-w-5xl mx-auto text-center space-y-6",
 						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-								className: "max-w-4xl mx-auto font-display text-[clamp(2rem,3.8vw,3.35rem)] leading-[1.12] tracking-[-0.02em] font-bold text-[#142038] text-balance",
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "max-w-5xl mx-auto",
+								"aria-label": "Raíz cuadrada de (Tu Página ± Web) elevado a infinito + integral de Tus ∑ Redes ÷ Sociales + (tus Vídeos) ≤ ∞ = Tu Identidad Digital",
+								style: {
+									padding: "12px 8px"
+								},
 								children: [
-									"Página web, redes sociales y tus vídeos crean tu ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "dw-italic-coral dw-wave-underline",
-										children: "Identidad Digital"
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										style: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "12px" },
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												style: { display: "inline-flex", alignItems: "stretch", maxWidth: "100%" },
+												children: [
+													/* @__PURE__ */ import_jsx_runtime.jsx("svg", {
+														viewBox: "0 0 28 64",
+														preserveAspectRatio: "none",
+														style: { width: "24px", height: "auto", flexShrink: 0, display: "block" },
+														fill: "none",
+														"aria-hidden": "true",
+														children: /* @__PURE__ */ import_jsx_runtime.jsx("path", {
+															d: "M2 38 L8 38 L14 60 L26 2",
+															stroke: "#142038",
+															strokeWidth: "3.2",
+															strokeLinecap: "round",
+															strokeLinejoin: "round"
+														})
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+														style: { display: "flex", alignItems: "center", padding: "8px 6px 2px 4px", borderTop: "3px solid #142038" },
+														children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+															className: "font-display font-bold",
+															style: { display: "inline-flex", alignItems: "baseline", whiteSpace: "nowrap", fontSize: "clamp(1.15rem, 2.2vw, 1.65rem)", color: "#142038", borderBottom: "4px solid #FACC15", paddingBottom: "2px" },
+															children: [
+																/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { opacity: 0.45, marginRight: "3px" }, children: "(" }),
+																"Tu Página ",
+																/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { color: "#E84D24", margin: "0 3px" }, children: "±" }),
+																" Web",
+																/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { opacity: 0.45, marginLeft: "3px" }, children: ")" }),
+																/* @__PURE__ */ import_jsx_runtime.jsx("sup", { style: { fontSize: "0.78em", fontWeight: 800, marginLeft: "2px", color: "#E84D24" }, children: "∞" })
+															]
+														})
+													})
+												]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-display font-bold",
+												style: { fontSize: "1.75rem", color: "#142038", lineHeight: 1 },
+												"aria-hidden": "true",
+												children: "+"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												style: { display: "inline-flex", alignItems: "center", gap: "4px", maxWidth: "100%" },
+												children: [
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+														className: "font-display",
+														style: { fontSize: "2.5rem", fontWeight: 700, color: "#4F46E5", lineHeight: 0.9 },
+														"aria-hidden": "true",
+														children: "∫"
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+														className: "font-display font-bold",
+														style: { display: "inline-flex", alignItems: "baseline", whiteSpace: "nowrap", fontSize: "clamp(1.15rem, 2.2vw, 1.65rem)", color: "#142038", borderBottom: "4px solid #4F46E5", paddingBottom: "2px" },
+														children: [
+															"Tus",
+															/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { color: "#4F46E5", margin: "0 4px" }, children: "∑" }),
+															"Redes",
+															/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { color: "#06B6D4", margin: "0 4px" }, children: "÷" }),
+															"Sociales"
+														]
+													})
+												]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-display font-bold",
+												style: { fontSize: "1.75rem", color: "#142038", lineHeight: 1 },
+												"aria-hidden": "true",
+												children: "+"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												style: { display: "inline-flex", alignItems: "stretch", maxWidth: "100%" },
+												children: [
+													/* @__PURE__ */ import_jsx_runtime.jsx("svg", {
+														viewBox: "0 0 28 64",
+														preserveAspectRatio: "none",
+														style: { width: "24px", height: "auto", flexShrink: 0, display: "block" },
+														fill: "none",
+														"aria-hidden": "true",
+														children: /* @__PURE__ */ import_jsx_runtime.jsx("path", {
+															d: "M2 38 L8 38 L14 60 L26 2",
+															stroke: "#142038",
+															strokeWidth: "3.2",
+															strokeLinecap: "round",
+															strokeLinejoin: "round"
+														})
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+														style: { display: "flex", alignItems: "center", padding: "8px 6px 2px 4px", borderTop: "3px solid #142038" },
+														children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+															className: "font-display font-bold",
+															style: { display: "inline-flex", alignItems: "baseline", whiteSpace: "nowrap", fontSize: "clamp(1.15rem, 2.2vw, 1.65rem)", color: "#142038", borderBottom: "4px solid #06B6D4", paddingBottom: "2px" },
+															children: [
+																/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { opacity: 0.45, marginRight: "3px" }, children: "(" }),
+																"Tus ",
+																/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { color: "#06B6D4", margin: "0 3px" }, children: "≤" }),
+																" Vídeos",
+																/* @__PURE__ */ import_jsx_runtime.jsx("span", { style: { opacity: 0.45, marginLeft: "3px" }, children: ")" }),
+																/* @__PURE__ */ import_jsx_runtime.jsx("sup", { style: { fontSize: "0.78em", fontWeight: 800, marginLeft: "2px", color: "#06B6D4" }, children: "∞" })
+															]
+														})
+													})
+												]
+											})
+										]
 									}),
-									". Es tu carta de presentación."
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										style: { display: "flex", alignItems: "center", justifyContent: "center", gap: "14px", marginTop: "22px", flexWrap: "wrap" },
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-display font-bold",
+												style: { fontSize: "clamp(2.2rem, 4.2vw, 3.2rem)", color: "#E84D24", lineHeight: 1 },
+												"aria-hidden": "true",
+												children: "="
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-display font-bold dw-italic-coral dw-wave-underline",
+												style: { fontSize: "clamp(2rem, 4.2vw, 3.2rem)", lineHeight: 1.1 },
+												children: "Tu Identidad Digital"
+											})
+										]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+										className: "sr-only",
+										children: "Tu Página Web + tus Redes Sociales + tu imagen y voz en los Vídeos = Tu Identidad Digital."
+									})
 								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "space-y-4 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed text-[#42506B] text-pretty",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-										className: "text-[#142038] font-semibold",
-										children: "50 milisegundos."
-									}),
-									" Menos de lo que tardas en parpadear. Ese es el tiempo que necesita un visitante para juzgar tu web: si proyectas una imagen profesional, activas su",
-									" ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-										className: "text-[#142038] font-semibold",
-										children: "«modo confianza»"
-									}),
-									", tus ideas ganan credibilidad y tu proyecto convence."
-								] }), /* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
-									"Si, por el contrario, el diseño parece descuidado, salta el",
-									" ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-										className: "text-[#142038] font-semibold",
-										children: "«modo alarma»"
-									}),
-									" y aparecen las dudas. Aunque tu producto o servicio sea excelente, una mala presentación hace que lo bueno sea percibido como mediocre."
-								] })]
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+											className: "text-[#142038] font-semibold",
+											children: "50 milisegundos"
+										}),
+										", menos de lo que tardas en parpadear, necesita un visitante para juzgar tu web: si la percibe profesional su cerebro activa el ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+											className: "text-[#142038] font-semibold",
+											children: "«modo confianza»"
+										}),
+										", si aprecia desorden y confusión salta el ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+											className: "text-[#142038] font-semibold",
+											children: "«modo alarma»"
+										}),
+										"."
+									] }),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+											className: "text-[#142038] font-semibold",
+											children: "Tus redes sociales"
+										}),
+										" son revisadas con lupa a diario, son el escaparate de tu negocio iluminado 24 horas al día: mantenlo limpio, ordenado y bien decorado; tus posibles clientes lo verán incluso antes de llamarte o entrar por tu puerta."
+									] }),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+											className: "text-[#142038] font-semibold",
+											children: "En 2027 el vídeo manda:"
+										}),
+										" imagen, sonido y movimiento que captan la atención en segundos y te llevan de la pantalla del móvil al mundo real."
+									] })
+								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("figure", {
 								className: "max-w-3xl mx-auto dw-browser-frame text-left",
@@ -13720,23 +13857,63 @@ function HeroSection({ onSelectService }) {
 								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "max-w-3xl mx-auto dw-card-peach p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 text-left",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "px-5 py-3 rounded-xl bg-white border-[1.5px] border-[#142038] shadow-[3px_3px_0_#E84D24] font-display text-4xl sm:text-5xl font-bold text-[#142038] tabular-nums shrink-0",
-									children: "75%"
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "font-display text-xl sm:text-2xl font-bold text-[#142038] leading-snug text-balance",
-									children: [
-										"Alrededor del",
-										" ",
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "dw-italic-coral dw-wave-underline",
-											children: "75% de los consumidores"
-										}),
-										" ",
-										"juzgan la credibilidad de una empresa únicamente basándose en el diseño de su sitio web."
-									]
-								})]
+								className: "max-w-3xl mx-auto space-y-4",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "dw-card-peach p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 text-left",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "px-5 py-3 rounded-xl bg-white border-[1.5px] border-[#142038] font-display text-4xl sm:text-5xl font-bold text-[#142038] tabular-nums shrink-0",
+											style: { boxShadow: "3px 3px 0 #FACC15" },
+											children: "75%"
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+											className: "font-display text-xl sm:text-2xl font-bold text-[#142038] leading-snug text-balance",
+											children: [
+												"Alrededor del ",
+												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "dw-italic-coral dw-wave-underline",
+													children: "75 % de los consumidores"
+												}),
+												" juzgan la credibilidad de una empresa únicamente basándose en el diseño de su sitio web."
+											]
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "dw-card-peach p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 text-left",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "px-5 py-3 rounded-xl bg-white border-[1.5px] border-[#142038] font-display text-4xl sm:text-5xl font-bold text-[#142038] tabular-nums shrink-0",
+											style: { boxShadow: "3px 3px 0 #4F46E5" },
+											children: "54%"
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+											className: "font-display text-lg sm:text-xl font-bold text-[#142038] leading-snug text-pretty",
+											children: [
+												"El ",
+												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "dw-italic-coral dw-wave-underline",
+													children: "54 % de los usuarios"
+												}),
+												" consulta perfiles sociales antes de comprar un producto o contratar un servicio. Si un negocio no aparece o tiene el perfil descuidado, pierde credibilidad frente a su competencia."
+											]
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "dw-card-peach p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 text-left",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "px-5 py-3 rounded-xl bg-white border-[1.5px] border-[#142038] font-display text-4xl sm:text-5xl font-bold text-[#142038] tabular-nums shrink-0",
+											style: { boxShadow: "3px 3px 0 #06B6D4" },
+											children: "91%"
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+											className: "font-display text-lg sm:text-xl font-bold text-[#142038] leading-snug text-pretty",
+											children: [
+												"Más de 9 de cada 10 empresas (",
+												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "dw-italic-coral dw-wave-underline",
+													children: "91 %"
+												}),
+												") ya integran el vídeo en su estrategia comercial. Quien no lo usa parte en desventaja frente a su competencia."
+											]
+										})]
+									})
+								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 								className: "font-display text-lg sm:text-2xl font-bold tracking-tight pt-2",
