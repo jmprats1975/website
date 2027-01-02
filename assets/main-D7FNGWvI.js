@@ -13884,7 +13884,7 @@ function HeroSection({ onSelectService }) {
 											style: { boxShadow: "3px 3px 0 #4F46E5" },
 											children: "54%"
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-											className: "font-display text-lg sm:text-xl font-bold text-[#142038] leading-snug text-pretty",
+											className: "font-display text-xl sm:text-2xl font-bold text-[#142038] leading-snug text-balance",
 											children: [
 												"El ",
 												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -13902,7 +13902,7 @@ function HeroSection({ onSelectService }) {
 											style: { boxShadow: "3px 3px 0 #06B6D4" },
 											children: "91%"
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-											className: "font-display text-lg sm:text-xl font-bold text-[#142038] leading-snug text-pretty",
+											className: "font-display text-xl sm:text-2xl font-bold text-[#142038] leading-snug text-balance",
 											children: [
 												"Más de 9 de cada 10 empresas (",
 												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
